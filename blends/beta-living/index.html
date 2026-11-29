@@ -645,11 +645,7 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
 .film-lede{margin:10px 0 0;max-width:44ch;color:#55553A}
 .film-hero{position:relative;display:block;margin-top:18px;aspect-ratio:16/9;overflow:hidden;border-radius:22px 22px 22px 8px;background:#EFE4C8;color:var(--ink);text-decoration:none;
   box-shadow:0 2px 4px rgba(30,20,0,.16),0 14px 30px rgba(30,20,0,.24)}
-.film-hero img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.film-hero .fplay{left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px}
-.film-hero .fplay svg{width:24px;height:24px;margin-left:4px}
-.film-cap{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:99px;background:rgba(22,58,22,.88);color:#FFFAF0;font-weight:700;font-size:14px}
-@media (hover:hover){.film-hero:hover img{transform:scale(1.03)}.film-hero:hover .fplay{transform:scale(1.1)}}
+.film-hero iframe{display:block;width:100%;height:100%;border:0}
 /* Dr. Asha */
 .asha-card{display:grid;grid-template-columns:84px 1fr;gap:12px 14px;align-items:center;margin-top:18px;padding:16px;border-radius:22px 22px 22px 8px;background:var(--paper);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(150,110,20,.10),0 1px 2px rgba(90,60,0,.14),0 10px 22px rgba(90,60,0,.14)}
@@ -820,7 +816,7 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
     <h2 id="film-h">A different way <em>to think about atta.</em></h2>
     <p class="film-lede">From the wheat we choose to the way we mill, pack and deliver, every decision is made differently.</p>
   </div>
-  <a class="film-hero" href="https://www.youtube.com/watch?v=3mXae8undRI" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../img/films/brand-film-480.webp" srcset="../img/films/brand-film-480.webp 480w, ../img/films/brand-film-960.webp 960w" sizes="(min-width: 1228px) 640px, (min-width: 900px) 55vw, calc(100vw - 76px)" alt="" width="960" height="540"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span><span class="film-cap">Watch the Atulyash film</span></a>
+  <div class="film-hero"><iframe src="https://www.youtube-nocookie.com/embed/3mXae8undRI?start=75&amp;rel=0" title="The Atulyash film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 
 <div class="vgap s"><div class="vpeek"><button class="veer r" type="button" data-pose="peek" data-say="Dr. Asha answers your atta questions. Perfect with chai." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div></div>
