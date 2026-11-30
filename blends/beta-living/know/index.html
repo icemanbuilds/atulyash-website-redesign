@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/webp" href="../../img/logo/brand-mark.webp">
 <title>Know your atta: Atulyash (beta)</title>
 <link rel="stylesheet" href="../../glass.css">
 <link rel="preload" href="../../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -827,6 +827,17 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
   .kya-thead span:first-child{display:block}
   .kya-qs{grid-template-columns:1fr 1fr;align-items:start}
 }
+
+/* original Atulyash logo (mark + wordmark from atulyash.com), never cropped or recoloured */
+.brand{flex-direction:row;gap:5px}
+.mast .brand img{object-fit:contain;object-position:center}
+.mast .brand img.lmark{width:auto;height:30px}
+.mast .brand img.lword{width:auto;height:33px}
+@media (min-width:900px){.mast .brand img.lmark{height:38px}.mast .brand img.lword{height:42px}}
+.footer-brand .flogo{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:14px;background:#FFFAF0}
+.footer-brand .flogo img{width:auto;object-fit:contain;filter:none;opacity:1}
+.footer-brand .flogo img.lmark{height:34px}
+.footer-brand .flogo img.lword{height:38px}
 </style>
 </head>
 <body>
@@ -836,7 +847,7 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
     <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
     <nav aria-label="Main"><a href="../">Home</a><a href="./" aria-current="page">Know your atta</a><a href="../#film">How we make it</a><a href="../#asha">Dr. Asha Kawatra</a><a href="../#weekly">Why weekly</a><a href="../#price">Why ₹120 a kg</a></nav>
   </details>
-  <a class="brand" href="../" aria-label="Atulyash, atta in its purest form"><img src="../../img/gk/wordmark-308.webp" alt="" width="308" height="70"><span class="brand-line" aria-hidden="true">Atta in its purest form</span></a>
+  <a class="brand" href="../" aria-label="Atulyash, atta in its purest form"><img class="lmark" src="../../img/logo/brand-mark.webp" alt="" width="630" height="550"><img class="lword" src="../../img/logo/brand-wordmark.webp" alt="" width="900" height="220"></a>
   <a class="button mast-order" href="#order" data-order><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7 3 21h18L19 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Order Atulyash Atta</span></a>
 </header>
 
@@ -999,7 +1010,7 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
   </div>
   <div class="footer-app">
     <div class="footer-app-copy">
-      <span class="footer-app-icon" aria-hidden="true"><img src="../../img/brand-mark-128.webp" alt="" width="40" height="35" loading="lazy" decoding="async"></span>
+      <span class="footer-app-icon" aria-hidden="true"><img src="../../img/logo/brand-mark.webp" alt="" width="40" height="35" loading="lazy" decoding="async"></span>
       <div class="footer-app-title">
         <p class="footer-label">ATULYASH MOBILE APP</p>
         <h2><span>Your deliveries. Your schedule.</span> <em>One app.</em></h2>
@@ -1057,7 +1068,7 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
   </div>
   <blockquote class="footer-belief"><p class="footer-label">Our belief</p><p>“This is not about adding more. It is about refusing what does not belong.”</p></blockquote>
   <div class="footer-brand">
-    <div><img src="../../img/gk/wordmark-308.webp" alt="Atulyash" width="308" height="70"><p class="footer-tag">Bringing respect, discipline and freshness back to the atta we eat every day.</p></div>
+    <div><span class="flogo"><img class="lmark" src="../../img/logo/brand-mark.webp" alt="" width="630" height="550" loading="lazy"><img class="lword" src="../../img/logo/brand-wordmark.webp" alt="Atulyash: Incomparable Purity. No Compromise." width="900" height="220" loading="lazy"></span><p class="footer-tag">Bringing respect, discipline and freshness back to the atta we eat every day.</p></div>
     <span class="footer-label">Delhi NCR</span>
   </div>
   <p class="footer-copy">© 2026 Atulyash Foods Private Limited. All rights reserved.</p>
