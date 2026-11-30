@@ -82,3 +82,11 @@ html.mo .veer.up .vfig{translate:0 0;opacity:1}
 .vgap:has(.veer.up) .vhands img{transform:none}
 @media (min-width:900px){.vhands{width:146px;height:130px}}
 @media (prefers-reduced-motion:reduce){.vhands img{transform:none}}
+/* lie on the left: used where the panel below curves away on the right */
+.vlie.lf{right:auto;left:calc(var(--g,18px) + 14px)}
+.vlie.lf .vfig{transform:scaleX(-1)}
+/* sit on the panel edge below (homepage panel has a 16px top margin) */
+.vlie{bottom:-2px}
+.vlie.lf{bottom:-18px}
+.vlie .veer.l .vbub{left:calc(100% + 8px);font-size:15px;padding-inline:15px;max-width:min(210px,calc(100vw - var(--vx) - var(--vw) - 12px - var(--g,18px)))}
+@media (max-width:899px){.vlie.lf{left:calc(var(--g,18px) + 6px);bottom:-21px}}
