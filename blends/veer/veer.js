@@ -1,13 +1,13 @@
 /* Veer: cut-out rig with springs. Breathes, blinks, his headband tails trail the scroll,
    he waves, gives a thumbs up and reacts to the PIN check. Tap him for a tip. */
 (()=>{
-const RIG={"box": {"w": 278.6, "h": 871.5}, "parts": {"head": {"x": 0.04666, "y": 0.0, "w": 0.87351, "h": 0.3198}, "body": {"x": 0.04666, "y": 0.29947, "w": 0.91106, "h": 0.70053}, "armL": {"x": 0.70711, "y": 0.36487, "w": 0.29289, "h": 0.28823}, "armR": {"x": 0.0, "y": 0.35799, "w": 0.30754, "h": 0.30264}, "blink": {"x": 0.04666, "y": 0.0, "w": 0.87351, "h": 0.3198}, "happy": {"x": 0.04666, "y": 0.0, "w": 0.87351, "h": 0.3198}, "wave": {"x": -0.43933, "y": 0.1616, "w": 0.65427, "h": 0.2689}, "thumb": {"x": -0.47578, "y": 0.16451, "w": 0.69347, "h": 0.25927}, "tail1": {"x": 0.71647, "y": 0.1257, "w": 0.32563, "h": 0.21541}, "tail2": {"x": 0.71647, "y": 0.1257, "w": 0.32563, "h": 0.21541}}, "armL": {"ox": 0.45, "oy": 0.06}, "armR": {"ox": 0.55, "oy": 0.06}, "wave": {"ox": 0.93, "oy": 0.84}, "thumb": {"ox": 0.93, "oy": 0.86}, "tail": {"ox": 0.25, "oy": 0.04, "rot": -36}, "neck": 0.93};
+const RIG={"box": {"w": 376.0, "h": 869.0}, "parts": {"head": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "body": {"x": 0.0, "y": 0.24511, "w": 1.0, "h": 0.75489}, "armL": {"x": 0.60725, "y": 0.29418, "w": 0.23662, "h": 0.36175}, "armR": {"x": 0.11476, "y": 0.29418, "w": 0.23737, "h": 0.3629}, "blink": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "happy": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "wave": {"x": -0.17854, "y": 0.10566, "w": 0.45576, "h": 0.26111}, "thumb": {"x": -0.23741, "y": 0.113, "w": 0.51906, "h": 0.2465}, "tail1": {"x": 0.13713, "y": 0.13213, "w": 0.30067, "h": 0.21797}, "tail2": {"x": 0.13713, "y": 0.13213, "w": 0.30067, "h": 0.21797}}, "armL": {"ox": 0.45, "oy": 0.06}, "armR": {"ox": 0.55, "oy": 0.06}, "wave": {"ox": 0.93, "oy": 0.84}, "thumb": {"ox": 0.93, "oy": 0.86}, "tail": {"ox": 0.6, "oy": 0.04, "rot": 0}, "neck": 0.93};
 const BASE=(document.currentScript&&document.currentScript.src||'').replace(/veer\.js.*$/,'');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dimensions={
-  'arm-left':[39,121],'arm-right':[41,127],'arm-thumb':[93,109],'arm-wave':[88,113],
-  body:[122,294],head:[117,134],'head-blink':[117,134],'head-happy':[117,134],
-  lie:[440,274],peek:[361,333],'peek-body':[361,520],'peek-hands':[361,333],tail:[44,90]
+  'arm-left':[43, 152],'arm-right':[43, 152],'arm-thumb':[94, 104],'arm-wave':[83, 110],
+  body:[182, 317],head:[98, 118],'head-blink':[98, 118],'head-happy':[98, 118],
+  lie:[440, 238],peek:[361, 332],'peek-body':[361, 520],'peek-hands':[361, 332],tail:[55, 92]
 };
 const img=(name,cls)=>{
   const i=new Image(...dimensions[name]);
