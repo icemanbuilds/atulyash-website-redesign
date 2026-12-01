@@ -761,6 +761,15 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
 .footer-brand .flogo img{width:auto;object-fit:contain;filter:none;opacity:1}
 .footer-brand .flogo img.lmark{height:34px}
 .footer-brand .flogo img.lword{height:38px}
+
+/* top block: two sub-headings with space between, facts as three points */
+.hero .purest{margin:22px 0 0;max-width:19ch}
+.hero .purest+.purest{margin-top:16px}
+.hero ul.hero-facts{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;max-width:34ch}
+.hero ul.hero-facts li{position:relative;padding-left:18px;font-size:14.5px;font-weight:600;line-height:1.4;color:#4A4A28}
+.hero ul.hero-facts li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--button)}
+.mo .hero .purest,.mo .hero .hero-facts{animation:fade .6s .18s ease both}
+@media (min-width:900px){.hero .purest{max-width:22ch}.hero ul.hero-facts li{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -780,9 +789,13 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
 <section class="panel y hero" id="top" aria-labelledby="hero-h">
   <div>
     <h1 id="hero-h">Atta deserves <em>respect.</em></h1>
-    <p class="purest">Atta, in its purest form.</p>
-    <p class="lede">Eaten every day. Rarely questioned with the seriousness it deserves. Atulyash brings that seriousness back.</p>
-    <p class="hero-facts">Single-origin MP Sharbati. Natural stone slow milling. Freshly milled the previous day, delivered the next morning.</p>
+    <p class="purest">Eaten every day. Rarely questioned with the seriousness it deserves.</p>
+    <p class="purest">Atulyash brings that seriousness back.</p>
+    <ul class="hero-facts">
+      <li>Single-origin MP Sharbati</li>
+      <li>Natural stone slow milling</li>
+      <li>Freshly milled the previous day, delivered the next morning</li>
+    </ul>
     <div class="acts"><a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="#know">Know your atta</a></div>
   </div>
   <div class="art">
