@@ -770,6 +770,18 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
 .hero ul.hero-facts li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--button)}
 .mo .hero .purest,.mo .hero .hero-facts{animation:fade .6s .18s ease both}
 @media (min-width:900px){.hero .purest{max-width:22ch}.hero ul.hero-facts li{font-size:15.5px}}
+
+/* "How often do you eat atta?" block (from the 4-pager), replaces the dark green questions card */
+.meals .q.often{background:#3F8A3D;text-align:center;padding:26px 20px 20px}
+.meals .q.often h3{font-size:30px;line-height:1.05;color:#FFFAF0}
+.meals .q.often .of-lead{margin:12px auto 0;max-width:24ch;font-size:15.5px;line-height:1.4;color:#F1F6EA}
+.meals .q.often .of-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:18px 0 0;padding:0;list-style:none}
+.meals .q.often .of-nums li{display:flex;flex-direction:column;align-items:center;font-size:14.5px;line-height:1.2;color:var(--sun)}
+.meals .q.often .of-nums b{font:700 44px/1 Georgia,"Times New Roman",serif;letter-spacing:-.03em;color:var(--sun)}
+.meals .q.often .of-q{margin:20px auto 0;max-width:22ch;font:400 19px/1.35 Georgia,"Times New Roman",serif;color:#FFFAF0}
+.meals .q.often .of-ask{margin:10px auto 0;max-width:24ch;font:italic 400 19px/1.35 Georgia,"Times New Roman",serif;color:var(--sun)}
+.meals .q.often .of-note{margin:16px 0 0;font-size:12.5px;color:#DCE8D2}
+@media (min-width:900px){.meals .q.often{padding:32px 28px 24px}.meals .q.often h3{font-size:36px}.often .of-nums b{font-size:52px}}
 </style>
 </head>
 <body>
@@ -821,14 +833,18 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
     <img loading="lazy" decoding="async" src="../img/gk/kneading-320.webp" srcset="../img/gk/kneading-320.webp 320w, ../img/gk/kneading.webp 512w" sizes="(min-width: 1228px) 291px, (min-width: 900px) calc(28.26vw - 56px), calc(50vw - 42px)" alt="Hands kneading whole-wheat dough" width="512" height="512">
     <img loading="lazy" decoding="async" src="../img/gk/tawa-320.webp" srcset="../img/gk/tawa-320.webp 320w, ../img/gk/tawa.webp 512w" sizes="(min-width: 1228px) 291px, (min-width: 900px) calc(28.26vw - 56px), calc(50vw - 42px)" alt="A phulka cooking on a cast-iron tawa" width="512" height="512">
   </div>
-  <div class="q">
-    <h3>Know the wheat. Know the process. <em>Know what reaches your home.</em></h3>
-    <ol class="q-steps">
-      <li><span>01 · The grain</span>Which wheat?</li>
-      <li><span>02 · The mill</span>What grinds it?</li>
-      <li><span>03 · Freshness</span>When was it milled?</li>
-    </ol>
-    <p class="q-end">Everyday food deserves clear answers.</p>
+  <div class="q often">
+    <h3>How often do you eat atta?</h3>
+    <p class="of-lead">If you eat roti or paratha twice a day, that means:</p>
+    <ul class="of-nums">
+      <li><b data-n="2">2</b>times a day</li>
+      <li><b data-n="14">14</b>times a week</li>
+      <li><b data-n="60">60</b>times a month*</li>
+      <li><b data-n="730">730</b>times a year*</li>
+    </ul>
+    <p class="of-q">We question the occasional burger or pizza.</p>
+    <p class="of-ask">How much thought do we give the atta we eat every day?</p>
+    <p class="of-note">*Based on a 30-day month and a 365-day year.</p>
   </div>
 </section>
 
@@ -1284,6 +1300,11 @@ const upd=()=>{const r=Math.max(0,Math.round(+inp.value)||0),b=+c.querySelector(
 c.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp.value=Math.min(200,Math.max(1,(Math.round(+inp.value)||0)+ +b.dataset.step));upd();}));
 c.addEventListener('input',upd);upd();})();
 </script>
-<script src="../veer-beta/veer.js?v=16"></script>
+<script src="../veer-beta/veer.js?v=16">
+/* count up the "how often" numbers once they scroll into view */
+(()=>{const nums=[...document.querySelectorAll('.of-nums b')];if(!nums.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const run=()=>nums.forEach((b,i)=>{const n=+b.dataset.n,t0=performance.now()+i*120,d=900;const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};b.textContent='0';requestAnimationFrame(step);});
+const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();run();}},{threshold:.5});o.observe(document.querySelector('.of-nums'));})();
+</script>
 </body>
 </html>
