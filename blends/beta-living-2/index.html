@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/webp" href="../img/logo/brand-mark.webp">
+<title>Atulyash: 2B Living (beta)</title>
+<link rel="stylesheet" href="../glass.css">
+<link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../veer-beta/veer.css?v=21">
+<style>
+/* 6 Alt. Golden Kitchen, laid over Glass Field: its masthead, bold serif with the italic second line, the
+   kitchen still life, the fact list, the kitchen journal, the thali gallery and the pack rows, each on its own panel.
+   Panels alternate sunny yellow and warm white, and the wheat wall stays fixed and visible around all of them. */
+:root{--paper:#FFFAF0;--panel:#FFF3D8;--sun:#FFCF39;--gold:linear-gradient(150deg,#FFD13E,#FFCF39 55%,#FFCD34);
+  --ink:#213F14;--body:#34341F;--button:#365E12;--rule:#6F532341;--accent:#946000;--g:18px}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;color:var(--body);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{background:linear-gradient(180deg,rgba(5,25,10,.28),rgba(5,25,10,.12) 40%,rgba(5,25,10,.34))}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--button);outline-offset:3px}
+.keep{white-space:nowrap}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1.02}
+h1 em,h2 em{font-weight:400;font-style:italic}
+h2{font-size:clamp(30px,8.4vw,42px)}
+svg{flex:none}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:99px;background:var(--button);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none}
+.button svg{width:18px;height:18px}
+.button.small{min-height:44px;padding:0 16px;font-size:14px}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+
+/* panels float over the field */
+.panel{position:relative;margin:0 var(--g);border-radius:28px;padding:30px 20px;box-shadow:0 22px 46px rgba(0,0,0,.24)}
+.panel.y{background:var(--gold)}
+.panel.w{background:var(--paper)}
+.gap{height:46px}
+.panel+.gap+.panel{margin-top:0}
+
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:10px;z-index:20;margin:10px var(--g) 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 6px;border-radius:99px;background:var(--paper);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.mast .menu>summary{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--ink)}
+.mast .menu>summary svg{width:24px;height:24px}
+.mast .menu>nav{left:0;right:auto;background:var(--paper)!important;border:0!important;border-radius:18px;box-shadow:0 18px 36px rgba(0,0,0,.2)!important}
+.mast .menu>nav a{color:var(--ink)!important}
+.mast .menu>nav a:hover{background:var(--panel)!important}
+.brand{display:grid;place-items:center;min-height:46px;border-radius:8px}
+.brand img{width:128px}
+.mast-order{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%}
+.mast-order span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- hero: yellow ---------- */
+.field-gap{height:14px}
+.hero{padding:34px 20px 0;overflow:hidden}
+.hero h1{max-width:12ch;font-size:clamp(44px,12.4vw,64px)}
+.hero h1 em{display:block}
+.hero .lede{margin:14px 0 0;max-width:24ch;font-size:17px;color:#3A3A1E}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:20px}
+.art{position:relative;min-height:clamp(220px,62vw,300px);margin:6px -20px 0}
+.art img{position:absolute}
+.art .pack{width:46%;max-height:90%;object-fit:contain;bottom:12%;right:16%;filter:drop-shadow(10px 14px 11px #2e230e45);z-index:2}
+.art .sprig{width:56%;left:2%;bottom:14%}
+.art .grain{width:34%;left:10%;bottom:6%;z-index:1}
+.art .flour{width:30%;left:17%;bottom:7%;filter:drop-shadow(6px 10px 6px #39240e58);z-index:3}
+.art .roti{width:40%;right:-3%;bottom:0;filter:drop-shadow(5px 8px 8px #39240e55);z-index:3}
+
+/* ---------- why Atulyash: white ---------- */
+.facts h2{font-size:clamp(26px,7vw,34px);margin-bottom:8px}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:30px 1fr;gap:2px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.facts li:last-child{border-bottom:0}
+.facts svg{grid-row:span 2;width:27px;height:27px;color:var(--button)}
+.facts strong{color:var(--ink)}
+.facts p{margin:0;font-size:14.5px;color:#55553A}
+
+/* ---------- from the kitchen: yellow ---------- */
+.journal h2{margin-bottom:16px}
+
+/* ---------- the everyday table + why we question atta: white ---------- */
+.meals h2{margin-bottom:16px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;height:140px;object-fit:cover;border-radius:16px}
+.gallery img.main{grid-column:1/-1;height:230px;border-radius:20px}
+.meals .q{margin:20px 0 0;padding:24px 20px 22px;border-radius:28px 28px 28px 8px;background:#163A16;color:#EAF1E2}
+.meals .q h3{margin:0;font:700 27px/1.04 Georgia,serif;letter-spacing:-.03em;color:#FFFAF0}
+.meals .q h3 em{display:block;font-weight:400;color:var(--sun)}
+.meals .q p{margin:0}
+.meals .q .q-k{margin-top:18px;font-size:14px;color:#BFD1B2}
+.q-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.q-list li{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px 0 8px;border-radius:99px;background:rgba(255,250,240,.1);font-size:14.5px;font-weight:600;color:#FFFAF0}
+.q-list li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:#9CC46A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.4l2.4 2.4 4.6-5' fill='none' stroke='%23163A16' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.q-list li.atta{background:var(--sun);color:var(--ink)}
+.q-list li.atta::before{content:"?";display:grid;place-items:center;background:var(--ink);color:var(--sun);font:700 12px/1 Georgia,serif}
+.meals .q .q-end{margin-top:16px;font:italic 400 17px/1.35 Georgia,serif;color:#FFFAF0}
+
+/* ---------- the Atulyash way: yellow ---------- */
+.way h2{margin-bottom:14px}
+.way ol{list-style:none;margin:0;padding:0}
+.way li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.way li:first-child{border-top:0}
+.way img{width:76px;height:76px;border-radius:14px;object-fit:cover}
+.way .n{display:block;font:700 13px/1 system-ui,sans-serif;letter-spacing:.12em;color:var(--accent)}
+.way h3{margin-top:4px;font-size:21px;letter-spacing:-.02em}
+.way p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#3A3A1E}
+
+/* ---------- packs: white ---------- */
+.packs-title p{margin:6px 0 0;color:#55553A}
+.packs ul{list-style:none;margin:16px 0 0;padding:0}
+.pack-card{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.pack-card img{width:62px;height:72px;object-fit:contain;filter:drop-shadow(3px 6px 5px #2e230e40)}
+.pack-card strong{display:block;font:700 22px/1 Georgia,serif;color:var(--ink);letter-spacing:-.02em}
+.pack-card span{display:block;margin-top:4px;font-weight:700;color:var(--accent)}
+.packs .note{margin:14px 0 0;font-size:14.5px;color:#55553A}
+
+/* ---------- close: yellow ---------- */
+.close h2 em{display:block}
+.close .lead{margin:10px 0 0;color:#3A3A1E}
+form{margin-top:20px}
+form label{display:block;font-weight:700;color:var(--ink)}
+.pinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.pinrow input{height:54px;padding:0 16px;border:2px solid rgba(33,63,20,.2);border-radius:99px;background:#fff;color:var(--ink)}
+.pinrow button{height:54px;padding:0 22px;border:0;border-radius:99px;background:var(--button);color:#fff;font-weight:700}
+[data-pin] output{color:var(--ink)}
+[data-pin] output a{display:inline-flex;align-items:center;min-height:44px}
+[data-pin].bad input{border-color:#842A1B;box-shadow:none}
+[data-pin].bad output{color:#842A1B}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:99px;border:2px solid var(--button);text-decoration:none;font-weight:700;color:var(--ink)}
+main{padding-bottom:46px}
+
+@media (min-width:900px){
+  :root{--g:max(24px,calc(50% - 590px))}
+  .mast{padding:8px 10px 8px 14px}
+  .brand img{width:150px}
+  .mast-order{width:auto;padding:0 18px;border-radius:99px}
+  .mast-order span{position:static;width:auto;height:auto;clip:auto}
+  .panel{padding:48px}
+  .field-gap{height:28px}
+  .gap{height:72px}
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:56px 48px 0}
+  .hero h1{font-size:76px}
+  .hero>div:first-child{padding-bottom:56px}
+  .art{min-height:420px;margin:0 -48px 0 0}
+  .facts ul{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .facts li{border:0}
+  .meals{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 40px;align-items:center}
+  .meals h2{grid-column:1/-1;margin-bottom:0}
+  .meals .q{margin:0;padding:32px 30px}.meals .q h3{font-size:34px}
+  .way ol{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .way li:nth-child(2){border-top:0}
+  .packs ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pack-card{grid-template-columns:62px 1fr;border:0;padding:18px;border-radius:20px;background:var(--panel)}
+  .pack-card .button{grid-column:1/-1}
+  .close form,.close .links{max-width:620px}
+}
+/* ---------- shape play: each panel gets its own silhouette ---------- */
+.hero{border-radius:28px 28px 50% 50%/28px 28px 38px 38px;padding-bottom:18px}
+.facts{border-radius:28px 28px 78% 28px/28px 28px 110px 28px;padding-bottom:64px}
+.gallery img.main{border-radius:62% 38% 46% 54%/58% 44% 56% 42%;height:270px}
+.gallery img:not(.main){border-radius:16px 16px 16px 44px}
+.gallery img:nth-child(3){border-radius:16px 16px 44px 16px}
+.way{background:#FFCF39!important;margin-top:16px}
+.way{border-radius:28px 80% 28px 28px/28px 130px 28px 28px;padding-top:60px}
+.way img{border-radius:58% 42% 50% 50%/52% 58% 42% 48%}
+.way li:nth-child(even) img{border-radius:44% 56% 40% 60%/60% 42% 58% 40%}
+.pack-card img{width:62px;height:62px;padding:6px;border-radius:50%;background:radial-gradient(circle,#FFE48A,#FFCF39)}
+.close{margin-top:0}
+.sticker{position:absolute;top:-26px;right:18px;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--button);color:#fff;text-align:center;font:700 13px/1.15 system-ui,sans-serif;transform:rotate(9deg);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.sticker b{display:block;font:700 22px/1 Georgia,serif;color:var(--sun)}
+.close h2{padding-right:78px}
+.close h2 em{margin-right:-78px}
+@media (min-width:900px){
+  .hero{border-radius:28px 28px 50% 50%/28px 28px 70px 70px;padding-bottom:30px}
+  .facts{border-radius:28px 28px 60% 28px/28px 28px 150px 28px;padding-bottom:96px}
+  .way{border-radius:28px 60% 28px 28px/28px 170px 28px 28px;padding-top:80px}
+  .gallery img.main{height:340px}
+  .sticker{width:120px;height:120px;right:48px;top:-34px;font-size:15px}
+  .sticker b{font-size:28px}
+  .close h2{padding-right:0}
+  .close h2 em{margin-right:0}
+}
+
+/* ================= motion draft ================= */
+/* panels rise into place as they arrive */
+.mo .panel:not(.hero){opacity:0;transform:translateY(56px) scale(.965);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.mo .panel.in{opacity:1;transform:none}
+.mo .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms + 200ms)}
+.mo .in .rise{opacity:1;transform:none}
+.mo .panel:not(.hero):focus-within,.mo .panel:focus-within .rise,.mo .panel:focus-within h2 .w{opacity:1;transform:none;transition:none}
+.mo .hero:focus-within .acts{animation:none}
+
+/* hero: words arrive, the still life floats and drifts apart as you scroll */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.2deg)}}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(2deg)}}
+.mo .hero h1,.mo .hero .lede,.mo .hero .acts{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.mo .hero h1 em{display:block;animation:up .9s .18s cubic-bezier(.2,.8,.2,1) both}
+.mo .hero .lede{animation-delay:.18s}
+.mo .hero .acts{animation-delay:.26s}
+.mo .art img{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.2s + var(--i,0)*.08s)}
+.mo.ready .art .pack{animation:bob 6s ease-in-out infinite}
+.mo.ready .art .roti{animation:bob2 7s ease-in-out infinite}
+.mo.ready .art .sprig{animation:bob2 8s ease-in-out infinite;transform-origin:bottom left}
+.mo .art img{translate:0 calc(var(--hy,0) * var(--d,0) * 1px)}
+.art .pack{--d:-.07}.art .roti{--d:.05}.art .flour{--d:.04}.art .sprig{--d:-.04}.art .grain{--d:.03}
+
+/* line icons draw themselves */
+.mo .facts li svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i,0)*160ms + 400ms)}
+.mo .facts.in li svg *{stroke-dashoffset:0}
+
+/* sticker spins in */
+.mo .close .sticker{opacity:0;transform:rotate(-40deg) scale(.4);transition:opacity .4s .5s,transform .9s .5s cubic-bezier(.3,1.6,.5,1)}
+.mo .close.in .sticker{opacity:1;transform:rotate(9deg)}
+
+/* masthead tightens once you scroll */
+.mast{transition:box-shadow .3s,transform .3s}
+.mo .mast.small{transform:scale(.97);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.button,.links a,.pinrow button{transition:transform .2s,box-shadow .2s}
+.button:hover,.links a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.button:active,.links a:active,.pinrow button:active{transform:scale(.97)}
+
+/* ================= shared motion: headings, prices, running borders, PIN tick, Veer slots ================= */
+@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ra{to{--ra:360deg}}
+.mo h2 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.15);transition-delay:calc(var(--w,0)*70ms + 150ms)}
+.mo .in h2 .w{opacity:1;transform:none}
+
+/* pack rows become soft cards with a gold line running round them */
+.packs .pack-card{margin-top:10px;padding:12px 14px;border:0;border-radius:20px;background:var(--panel)}
+.packs .pack-card:first-child{margin-top:0}
+.run{position:relative;isolation:isolate}
+.run::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ra),transparent 0 60%,#E3A21A 76%,#FFF1BF 84%,#E3A21A 88%,transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:ra 7s linear infinite}
+.run:nth-child(2)::after{animation-delay:-2.3s}.run:nth-child(3)::after{animation-delay:-4.6s}
+.run:hover::after,.run:focus-within::after{animation-duration:2.2s}
+.pinrow.run{border-radius:99px}
+.pinrow.run::after{padding:2.5px}
+
+/* PIN answer: a tick draws itself in */
+.tick{display:inline-block;vertical-align:-5px;width:22px;height:22px;margin-right:6px}
+.tick path{fill:none;stroke:var(--button);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:tick .7s .1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.tick path{stroke-dashoffset:0}}
+
+
+.panel:not(.motion-visible) .run::after,
+.panel:not(.motion-visible) .jpath li.on::after,
+.panel:not(.motion-visible) .jpath li.on img,
+.mo.ready .hero:not(.motion-visible) .art img{animation-play-state:paused}
+
+/* ================= the Atulyash way: a path that fills as you scroll ================= */
+.journey .j-lede{margin:8px 0 0;color:#3A3A1E}
+.way .jpath{position:relative;list-style:none;margin:22px -6px 0 -8px;padding:0 0 0 46px}
+.jline,.jfill{position:absolute;left:17px;top:var(--t0,42px);width:4px;border-radius:4px}
+.jline{height:var(--len,0px);background:repeating-linear-gradient(#21401438 0 8px,transparent 8px 14px)}
+.jfill{height:var(--len,0px);transform:scaleY(var(--progress,0));transform-origin:top;background:linear-gradient(#213F14,#365E12);box-shadow:0 0 10px rgba(255,255,255,.6)}
+html:not(.mo) .jfill{transform:none}
+.way .jpath li{position:relative;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin:0 0 10px;padding:10px 8px;border:0;border-radius:22px;
+  transition:background-color .22s,box-shadow .22s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.way .jpath li:last-child{margin-bottom:0}
+.jdot{position:absolute;left:-37px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#FFE58A;box-shadow:inset 0 0 0 3px #213F1455;transition:background-color .4s,box-shadow .4s,transform .5s cubic-bezier(.3,1.8,.5,1)}
+.jpath li.lit .jdot{background:#213F14;box-shadow:0 0 0 4px #FFFAF0}
+.jpath li.on .jdot{transform:scale(1.25)}
+.way .jpath img{width:72px;height:72px;object-fit:cover;border-radius:58% 42% 50% 50%/52% 58% 42% 48%;transition:transform .7s cubic-bezier(.3,1.5,.5,1),filter .5s,opacity .5s}
+.way .jpath li:nth-child(even) img{border-radius:44% 56% 40% 60%/60% 42% 58% 40%}
+.jpath .n{display:block;font:700 13px/1 system-ui,sans-serif;letter-spacing:.12em;color:#6A4600}
+.way .jpath h3{margin-top:4px;font-size:21px;letter-spacing:-.02em}
+.way .jpath p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#3A3A1E}
+/* the step you are on lifts onto a white card with a gold line running round it */
+.mo .jpath li:not(.lit) img{filter:saturate(.75);opacity:.7}
+.jpath li.on{background:var(--paper);box-shadow:0 14px 30px rgba(80,50,0,.18);transform:translateX(4px)}
+.jpath li.on img{transform:scale(1.06) rotate(-2deg);animation:jmorph 8s ease-in-out infinite}
+@keyframes jmorph{50%{border-radius:44% 56% 60% 40%/46% 60% 40% 54%}}
+.jpath li.on::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ra),transparent 0 62%,#E3A21A 78%,#FFF1BF 85%,#E3A21A 89%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ra 5s linear infinite}
+/* the traveller: rides the tip of the line and changes as it goes */
+.jtrav{position:absolute;left:-7px;top:0;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#FFFAF0;box-shadow:0 8px 18px rgba(60,40,0,.28),0 0 0 3px #213F14;z-index:2;
+  transform:translateY(var(--tip,42px));will-change:transform;pointer-events:none}
+.jtrav svg{position:absolute;inset:4px;width:44px;height:44px;opacity:0;transform:scale(.5) rotate(-20deg);transition:opacity .3s,transform .55s cubic-bezier(.3,1.7,.5,1)}
+.jtrav svg.on{opacity:1;transform:none}
+html:not(.mo) .jtrav{display:none}
+@media (min-width:900px){
+  .way .jpath{display:block;max-width:760px;padding-left:72px}
+  .jline,.jfill{left:29px}.jtrav{left:5px}
+  .way .jpath li{grid-template-columns:120px 1fr;gap:24px;padding:14px}
+  .way .jpath img{width:120px;height:120px}
+  .jdot{left:-52px}
+  .way .jpath h3{font-size:30px}.way .jpath p{font-size:18px;max-width:44ch}
+}
+
+/* ================= Design 2: Living ================= */
+main{position:relative}
+/* the golden thread: drawn down the page as you scroll, a wheat grain at its tip */
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.thread .th{fill:none;stroke:#FFD54A;stroke-width:2.6;stroke-linecap:round;}
+.thread .th-ghost{fill:none;stroke:rgba(255,236,170,.22);stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round}
+.thread .bead{fill:#F2B636;stroke:#8A5A12;stroke-width:1}
+html:not(.mo) .thread{display:none}
+
+/* cards squash a little when pressed, like dough, and spring back */
+.mo .in .pack-card{transition:transform .6s cubic-bezier(.3,1.8,.5,1),opacity .7s}
+.mo .in .pack-card:has(.button:active){transform:scale(.965,.94);transition-duration:.12s}
+
+/* morning to evening: a warm layer fades in as you go down (opacity only, no repaint) */
+.dusk{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--tod,0);will-change:opacity;
+  background:linear-gradient(180deg,rgba(120,50,14,.05),rgba(150,70,20,.18) 50%,rgba(120,45,10,.42))}
+html:not(.mo) .dusk{display:none}
+/* hero headline: each word lifts in on a wave */
+.mo .hero h1 .w{display:inline-block;animation:wave-in 1s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--w,0)*90ms + 150ms)}
+@keyframes wave-in{from{opacity:0;transform:translateY(.6em) rotate(6deg)}to{opacity:1;transform:none}}
+.mo .hero h1,.mo .hero h1 em{animation:none}
+
+/* the rider comes by when we deliver to your PIN */
+.ride{display:block;width:min(100%,320px);height:0;margin:0 auto;overflow:hidden;transition:height .35s cubic-bezier(.3,0,.2,1),margin .35s,opacity .35s}
+.ride.open{height:64px;margin-top:6px}
+.ride .road{stroke:#21401433;stroke-width:2;stroke-dasharray:6 7}
+
+/* Site footer */
+.site-footer {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 28px 28px 28px 8px;
+  background: #163A16;
+  color: var(--paper);
+}
+.footer-app {
+  display: grid;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.footer-app-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #E2D7C0;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.footer-app-title { display: contents; }
+.footer-app-copy {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 10px 12px;
+}
+.footer-app-title h2 {
+  grid-column: 1 / -1;
+  font-size: 26px;
+  line-height: 1.08;
+}
+.footer-app-title h2 span { display: block; text-wrap: balance; }
+.footer-app-title em { display: block; color: var(--accent); }
+.footer-label {
+  margin: 0;
+  color: var(--sun);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.footer-app .footer-label { color: var(--button); }
+.footer-stores { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 6px 9px;
+  border: 1px solid #E2D7C0;
+  border-radius: 12px;
+  background: #F3ECDD;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.footer-store small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.footer-details { padding: 18px 4px 0; }
+.footer-contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.footer-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 22px/1.2 Georgia, serif;
+  white-space: nowrap;
+}
+.footer-socials { display: flex; gap: 8px; }
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,250,240,.35);
+  border-radius: 50%;
+}
+.footer-socials a:is(:hover, :focus-visible) { background: var(--sun); color: var(--ink); }
+.footer-policies {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,250,240,.14);
+}
+.footer-policies ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255,250,240,.78);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.footer-policies :is(a, span) { display: flex; align-items: center; padding: 13.5px 0; }
+.footer-policies span { color: rgba(255,250,240,.62); }
+.footer-phone, .footer-policies a { text-decoration: none; text-underline-offset: 3px; }
+.footer-phone:is(:hover, :focus-visible), .footer-policies a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.site-footer a:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 0 4px 4px;
+}
+.footer-brand img {
+  width: 112px;
+  height: 17px;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0) invert(1);
+  opacity: .9;
+}
+@media (min-width: 900px) {
+  .site-footer { margin-top: 26px; padding: 28px; }
+  .footer-app {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+  .footer-app-copy { gap: 16px; }
+  .footer-app-title { display: block; }
+  .footer-app-title h2 { margin-top: 5px; font-size: 34px; }
+  .footer-store { padding-inline: 12px; }
+  .footer-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: start;
+    gap: 32px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,250,240,.14);
+  }
+  .footer-policies { margin: 0; padding: 0; border: 0; }
+  .footer-policies :is(a, span) { padding: 4px 0; }
+}
+
+/* ================= Motion: each section enters its own way (nothing rises from below) ================= */
+/* panels unroll from the top, like dough rolled out; the negative inset keeps the shadow once open */
+html.mo .panel:not(.hero){opacity:0;transform:none;clip-path:inset(-90px -90px calc(100% - 110px) -90px round 28px);
+  transition:opacity .35s ease,clip-path .8s cubic-bezier(.5,0,.25,1)}
+html.mo .panel.in{opacity:1;transform:none;clip-path:inset(-90px round 28px)}
+html.mo .panel:focus-within{clip-path:none;opacity:1}
+/* default child reveal: a quiet fade, no movement */
+html.mo .rise{transform:none}
+/* headings: words come into focus, the italic line writes itself in like ink */
+html.mo h2 .w{transform:none;filter:blur(6px);transition:opacity .7s ease,filter .9s ease;transition-delay:calc(var(--w,0)*60ms + 120ms)}
+html.mo .in h2 .w{filter:none}
+html.mo h2 em .w{opacity:1;filter:none;clip-path:inset(-30% 100% -30% 0);transition:clip-path .8s cubic-bezier(.6,0,.3,1);transition-delay:calc(var(--w,0)*110ms + 380ms)}
+html.mo .in h2 em .w{clip-path:inset(-30% -12% -30% 0)}
+/* hero */
+@keyframes focus-in{from{opacity:.3;filter:blur(4px)}to{opacity:1;filter:none}}
+@keyframes ink{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -12% -30% 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes settle{from{opacity:0;transform:scale(1.09) rotate(-4deg)}to{opacity:1;transform:none}}
+html.mo .hero h1{animation:focus-in .7s ease both}
+html.mo .hero h1 em{animation:ink .7s .2s cubic-bezier(.6,0,.3,1) both}
+html.mo .hero h1 .w{animation:focus-in .65s ease both;animation-delay:calc(var(--w,0)*55ms)}
+html.mo .hero h1 em .w{animation:ink .55s cubic-bezier(.6,0,.3,1) both;animation-delay:calc(var(--w,0)*70ms + 140ms)}
+html.mo .hero h1:has(.w),html.mo .hero h1:has(.w) em{animation:none}
+html.mo .hero .lede,html.mo .hero .acts{animation-name:fade;animation-duration:.6s}
+html.mo .art img{animation-name:settle;animation-duration:1.1s;animation-timing-function:cubic-bezier(.2,.9,.3,1.15)}
+/* Why Atulyash: rows slide in from the left while the icons draw */
+html.mo .facts li.rise{transform:translateX(-18px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*130ms + 250ms)}
+html.mo .facts.in li.rise{transform:none}
+/* kitchen: photos develop like prints */
+/* meals: the plate is set down in a growing circle, the small photos develop */
+html.mo .gallery img.main{clip-path:circle(24% at 50% 55%);transition:clip-path .95s cubic-bezier(.5,0,.25,1) .1s,opacity .4s}
+html.mo .meals.in .gallery img.main{clip-path:circle(75% at 50% 55%)}
+html.mo .gallery img:not(.main){filter:saturate(.1) brightness(1.12);transition:filter 1.4s ease,opacity .6s;transition-delay:calc(var(--i,0)*150ms + 500ms)}
+html.mo .meals.in .gallery img:not(.main){filter:none}
+/* question card: tags tick on one by one, atta lands last with a wobble */
+@keyframes wob{0%{opacity:0;transform:scale(.6) rotate(-14deg)}60%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{opacity:1;transform:none}}
+html.mo .q-list li{opacity:0;transform:scale(.85);transition:opacity .3s ease,transform .5s cubic-bezier(.3,1.7,.5,1)}
+html.mo .meals.in .q-list li{opacity:1;transform:none}
+html.mo .meals.in .q-list li:nth-child(1){transition-delay:.7s}
+html.mo .meals.in .q-list li:nth-child(2){transition-delay:.85s}
+html.mo .meals.in .q-list li:nth-child(3){transition-delay:1s}
+html.mo .meals.in .q-list li.atta{animation:wob .75s 1.3s both}
+/* packs: dealt onto the table like cards */
+html.mo .pack-card.rise{transform:translateX(-44px) rotate(-6deg);transform-origin:0 100%}
+html.mo .packs.in .pack-card.rise{transform:none;transition:opacity .45s ease,transform .9s cubic-bezier(.25,1.35,.45,1);transition-delay:calc(var(--i,0)*140ms + 250ms)}
+html.mo .packs.in .pack-card.rise:has(.button:active){transform:scale(.97,.95);transition-duration:.12s;transition-delay:0s}
+
+/* ================= Depth: layered shadows, light edges, pressable buttons ================= */
+.panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(30,20,0,.18),0 10px 22px rgba(20,25,5,.18),0 30px 60px rgba(10,20,5,.26)}
+.panel.y{box-shadow:inset 0 1px 0 rgba(255,246,205,.95),inset 0 -3px 0 rgba(160,105,0,.14),0 1px 2px rgba(60,40,0,.2),0 10px 22px rgba(40,30,0,.18),0 30px 60px rgba(10,20,5,.26)}
+.site-footer{box-shadow:inset 0 1px 0 rgba(255,236,170,.14),0 1px 2px rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.3)}
+.mast{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.14),0 10px 26px rgba(0,0,0,.22)}
+.button{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 3px rgba(0,0,0,.16),0 8px 18px rgba(54,94,18,.32)}
+.button:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 4px 6px rgba(0,0,0,.16),0 14px 26px rgba(54,94,18,.36)}
+.button:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);transition-duration:.08s}
+.pack-card,.jpath li.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(150,110,20,.10),0 1px 2px rgba(90,60,0,.14),0 10px 22px rgba(90,60,0,.14)}
+.gallery img,.way li img{box-shadow:0 2px 4px rgba(30,20,0,.16),0 10px 22px rgba(30,20,0,.22)}
+.pinrow input{box-shadow:inset 0 2px 5px rgba(33,63,20,.10)}
+.meals .q{box-shadow:inset 0 1px 0 rgba(255,236,170,.12),0 2px 4px rgba(0,0,0,.18),0 16px 32px rgba(10,30,5,.32)}
+.sticker{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.2),0 14px 28px rgba(0,0,0,.26)}
+
+/* phones: hero is about 80% of its old height so the wheat shows below it on first sight */
+@media (max-width:899px){
+  .hero{padding-top:26px}
+  .hero h1{font-size:clamp(36px,10.2vw,46px)}
+  .hero .lede{margin-top:10px;max-width:27ch;font-size:16px}
+  .hero .acts{margin-top:14px}
+  .art{min-height:clamp(165px,46vw,210px)}
+}
+
+/* ================= Dr. Asha's films: a slim strip for her, then one snap row of all eight films ================= */
+.journal{padding-bottom:22px}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.journal .jhead h2{margin:0}
+.asha{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.asha-pic{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px var(--paper),0 4px 10px rgba(60,40,0,.25)}
+.asha p{margin:0;font-size:13px;line-height:1.35;color:var(--body)}
+.asha strong{display:block;font:700 16px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.01em;color:var(--ink)}
+.films-nav{display:flex;gap:8px;flex:none}
+.films-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--button);color:#FFFAF0;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 6px 14px rgba(54,94,18,.3);transition:background-color .25s ease,color .25s ease,transform .12s ease,box-shadow .25s ease}
+.films-nav button:disabled{background:transparent;color:rgba(33,63,20,.45);box-shadow:inset 0 0 0 1.5px rgba(33,63,20,.28);cursor:default}
+.films-nav button:active:not(:disabled){transform:scale(.93)}
+.films-nav button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.films-nav svg{width:18px;height:18px}
+.films{display:grid;grid-auto-flow:column;grid-auto-columns:min(68%,250px);gap:10px;margin:0 -20px;padding:4px 20px 10px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.films::-webkit-scrollbar{display:none}
+.film{scroll-snap-align:start;display:flex}
+.film a{display:flex;flex-direction:column;width:100%;padding:6px 6px 10px;border-radius:18px 18px 18px 6px;background:var(--paper);color:var(--ink);text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(150,110,20,.10),0 1px 2px rgba(90,60,0,.14),0 8px 18px rgba(90,60,0,.15);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+.film a:focus-visible{outline:3px solid var(--button);outline-offset:3px}
+.film a:active{transform:scale(.97);transition-duration:.1s}
+.fth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:#EFE4C8}
+.fth img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fplay{position:absolute;left:7px;top:7px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);box-shadow:0 0 0 2.5px rgba(255,250,240,.7),0 3px 8px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fplay svg{width:12px;height:12px;margin-left:2px}
+.fn{margin:9px 5px 0;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.ft{margin:3px 5px 0;font:700 15.5px/1.22 Georgia,"Times New Roman",serif;letter-spacing:-.015em}
+@media (hover:hover){
+  .film a:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(150,110,20,.12),0 2px 4px rgba(90,60,0,.14),0 16px 28px rgba(90,60,0,.2)}
+  .film a:hover .fth img{transform:scale(1.04)}
+  .film a:hover .fplay{transform:scale(1.12)}
+}
+@media (min-width:900px){
+  .journal{padding-bottom:34px}
+  .asha{margin-bottom:16px}
+  .films{grid-auto-columns:250px;gap:14px;margin:0 -48px;padding:4px 48px 12px;scroll-padding:0 48px}
+}
+/* motion: the films slide along the row one after another */
+html.mo .film{opacity:0;transform:translateX(40px);transition:opacity .5s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms + 350ms)}
+html.mo .journal.in .film{opacity:1;transform:none}
+
+/* ================= Phone QA pass ================= */
+/* no blue tap flash: every control already has its own pressed state */
+a,button,summary,input{-webkit-tap-highlight-color:transparent}
+/* the hero copy stays above the drifting still life */
+.hero .acts{position:relative;z-index:4}
+/* a passed panel opens with no transition */
+html.mo .panel.now,html.mo .panel.now *{transition-duration:0s!important;transition-delay:0s!important}
+/* prices are right from the start; they give one small pop as the cards land */
+@keyframes price-pop{0%,100%{transform:none}45%{transform:scale(1.16)}}
+.pack-card span{transform-origin:0 60%}
+html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*140ms + 750ms)}
+/* Dr. Asha's name never splits */
+.asha strong .keep{white-space:nowrap}
+@media (max-width:899px){
+  .mast.small,.mo .mast.small{transform:none}
+  .footer-stores{display:grid;grid-template-columns:1fr 1fr}
+  .footer-store{padding:6px 8px;font-size:13.5px}
+  /* the price sticker sits higher and a touch smaller so it clears the headline */
+  .sticker{top:-46px;right:12px;width:84px;height:84px;font-size:12px}
+  .sticker b{font-size:20px}
+}
+/* masthead lockup: the wordmark without its old tagline, and the pack line under it */
+.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none}
+.mast .brand img{width:128px;height:17px;object-fit:cover;object-position:top}
+.brand-line{font:600 10.5px/1 "Figtree",system-ui,sans-serif;letter-spacing:.015em;color:#2B5410;white-space:nowrap}
+@media (min-width:900px){.mast .brand img{width:150px;height:20px}.brand-line{font-size:12px}}
+
+/* ================= 29 Nov content brief: the live site's content in the 2B layout ================= */
+.kicker{margin:0 0 10px;font:800 11.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.panel.y .kicker{color:#6A4600}
+.mast-order{position:relative}
+/* hero */
+.hero .purest{margin:12px 0 0;font:italic 400 clamp(22px,6.2vw,30px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;color:var(--ink)}
+.hero .lede{max-width:30ch}
+.hero .hero-facts{margin:10px 0 0;max-width:34ch;font-size:14.5px;font-weight:600;line-height:1.45;color:#4A4A28}
+/* awareness */
+.meals-copy p:not(.kicker){margin:10px 0 0;max-width:52ch;color:#4A4A30}
+.meals-copy h2{margin-bottom:4px}
+.meals .gallery{margin-top:18px}
+.meals .q h3{font-size:24px;line-height:1.1}
+.q-steps{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.q-steps li{display:flex;flex-direction:column;padding:10px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,250,240,.09);font:700 19px/1.2 Georgia,"Times New Roman",serif;color:#FFFAF0}
+.q-steps li span{font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:3px}
+/* the differences: label and heading beside a small photo, the explanation below at full width */
+.way .jpath li{grid-template-columns:56px 1fr;grid-template-areas:"img head" "body body";row-gap:10px;align-items:center}
+.way .jpath li>img{grid-area:img;width:56px;height:56px}
+.jpath .jh{grid-area:head}
+.jpath .jb{grid-area:body}
+.jdot{top:38px}
+.way .jpath h3{font-size:19px;line-height:1.12}
+.way .jpath .jb p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#3A3A1E}
+.way .jpath .jb p:first-child{margin-top:0}
+.way .jpath .jb .ask{font:italic 400 16px/1.35 Georgia,"Times New Roman",serif;color:var(--ink)}
+.way .jpath .jb .ours{margin-top:10px;padding:10px 12px;border-radius:14px 14px 14px 4px;background:#FFF3D8;color:var(--ink)}
+.jpath .ours b{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--button)}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:22px}
+/* the film */
+.film-lede{margin:10px 0 0;max-width:44ch;color:#55553A}
+.film-hero{position:relative;display:block;margin-top:18px;aspect-ratio:16/9;overflow:hidden;border-radius:22px 22px 22px 8px;background:#EFE4C8;color:var(--ink);text-decoration:none;
+  box-shadow:0 2px 4px rgba(30,20,0,.16),0 14px 30px rgba(30,20,0,.24)}
+.film-hero iframe{display:block;width:100%;height:100%;border:0}
+/* Dr. Asha */
+.asha-card{display:grid;grid-template-columns:84px 1fr;gap:12px 14px;align-items:center;margin-top:18px;padding:16px;border-radius:22px 22px 22px 8px;background:var(--paper);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(150,110,20,.10),0 1px 2px rgba(90,60,0,.14),0 10px 22px rgba(90,60,0,.14)}
+.asha-big{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--sun),0 6px 14px rgba(60,40,0,.25)}
+.asha-role{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.asha-card h3{margin-top:3px;font-size:24px;letter-spacing:-.02em}
+.asha-card div p:last-child{margin:5px 0 0;font-size:14px;line-height:1.4;color:#4A4A30}
+.creds{grid-column:1/-1;margin:2px 0 0;padding:0;list-style:none;counter-reset:c}
+.creds li{position:relative;padding:9px 0 9px 34px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.4;color:var(--body);counter-increment:c}
+.creds li::before{content:counter(c);position:absolute;left:0;top:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);font:700 12px/1 Georgia,serif;color:var(--ink)}
+.asha-copy{margin-top:16px}
+.asha-copy p{margin:0 0 10px;font-size:15.5px;color:#3A3A1E}
+.journal .jhead{margin:20px 0 12px}
+.films-h{font-size:24px;letter-spacing:-.02em}
+/* why weekly and the calculator */
+.wk-lede{margin:10px 0 0;max-width:46ch;color:#55553A}
+.calc{margin-top:20px;padding:18px;border-radius:24px 24px 24px 8px;background:var(--panel)}
+.calc h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.calc .lbl{display:block;margin:16px 0 8px;padding:0;font-weight:700;font-size:15px;color:var(--ink)}
+.calc fieldset{margin:0;padding:0;border:0;min-width:0}
+.stepper{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.stepper button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--button);color:#fff;font:700 24px/1 system-ui,sans-serif;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 6px 14px rgba(54,94,18,.3);transition:transform .12s}
+.stepper button:active{transform:scale(.93)}
+.stepper input{width:64px;height:52px;padding:0;border:2px solid rgba(33,63,20,.2);border-radius:16px;background:#fff;text-align:center;font:700 24px/1 Georgia,serif;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper span{margin-left:2px;white-space:nowrap;font-size:14.5px;color:#55553A}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips label{position:relative;display:flex;flex-direction:column;padding:10px 12px;border:2px solid transparent;border-radius:14px;background:#fff;font-size:13.5px;font-weight:600;color:#55553A;cursor:pointer;transition:border-color .2s,background-color .2s}
+.chips label b{font:700 19px/1.15 Georgia,serif;color:var(--ink)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--button);background:#F3F8EA}
+.chips label:has(input:focus-visible){outline:3px solid var(--button);outline-offset:2px}
+.result{margin-top:16px;padding:16px 18px 18px;border-radius:20px 20px 20px 6px;background:#163A16;color:#D9E6CC}
+.result p{margin:6px 0 0}
+.result .rl{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.result .kg{margin-top:4px;font:700 46px/1 Georgia,serif;letter-spacing:-.03em;color:#FFFAF0}
+.result .kg small{font-size:20px;font-weight:400}
+.result .plan{font-weight:700;color:#FFFAF0}
+.result .button{margin-top:14px;background:var(--sun);color:var(--ink)}
+.wk-sizes{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.wk-sizes li{display:grid;place-items:center;align-content:center;min-width:58px;height:48px;padding:0 10px;border-radius:99px;background:var(--panel);font:700 15px/1 Georgia,serif;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(150,110,20,.18)}
+.wk-note{margin:10px 0 0;max-width:46ch;font-size:14.5px;color:#55553A}
+.buy-ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.buy-ways div{padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--panel)}
+.buy-ways b{display:block;font:700 17px/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}
+.buy-ways p{margin:4px 0 0;font-size:14px;line-height:1.4;color:#55553A}
+.wk-h{margin-top:20px;font-size:20px;letter-spacing:-.02em}
+.wk-steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.wk-steps li{position:relative;padding:8px 0 8px 34px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.4;color:var(--body);counter-increment:s}
+.wk-steps li:first-child{border-top:0}
+.wk-steps li::before{content:counter(s);position:absolute;left:0;top:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);font:700 12px/1 Georgia,serif;color:var(--ink)}
+.footer-belief{margin:18px 4px 0;padding:16px 0 0;border-top:1px solid rgba(255,250,240,.14)}
+.footer-belief p:last-child{margin:6px 0 0;max-width:40ch;font:italic 400 19px/1.35 Georgia,"Times New Roman",serif;color:#FFFAF0}
+.footer-brand{align-items:flex-end}
+.footer-tag{margin:8px 0 0;max-width:36ch;font-size:13.5px;line-height:1.4;color:rgba(255,250,240,.75)}
+.stepper{flex-wrap:wrap}
+@media (max-width:360px){.calc{padding:14px}.result{padding:14px}.result .button{padding:0 16px}.result .button svg{display:none}}
+.stepper button{flex:none}
+.kicker,.asha-role,.result .rl{font-size:12px}
+.q-steps li span,.jpath .ours b,.fn,.footer-label{font-size:12px}
+.how{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:#55553A}
+/* why ₹120 */
+.close .kicker{padding-right:84px}
+.price-list{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.price-list li{padding:11px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,250,240,.62);font-size:14.5px;line-height:1.4;color:#3A3A1E}
+.price-list b{display:block;font:700 17px/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}
+.close>.button{margin-top:18px}
+/* footer: the last order invitation */
+.footer-cta{padding:12px 6px 22px}
+.footer-cta h2{font-size:clamp(28px,7.6vw,40px);color:#FFFAF0}
+.footer-cta h2 em{display:block;color:var(--sun)}
+.footer-cta p{margin:10px 0 0;max-width:44ch;color:rgba(255,250,240,.82)}
+.footer-cta .button{margin-top:16px;background:var(--sun);color:var(--ink)}
+@media (min-width:900px){
+  .meals .meals-copy{grid-column:1/-1}
+  .meals .q h3{font-size:30px}
+  .way .jpath li{grid-template-columns:96px 1fr;grid-template-areas:"img head" "img body";column-gap:22px;align-items:start}
+  .way .jpath li>img{width:96px;height:96px}
+  .jdot{top:62px}
+  .way .jpath h3{font-size:26px}
+  .way .jpath .jb p{font-size:16px;max-width:56ch}
+  .way .jpath .jb .ask{font-size:18px}
+  .after{padding-left:72px}
+  .film-panel{display:grid;grid-template-columns:1fr 1.5fr;gap:0 44px;align-items:center}
+  .film-hero{margin-top:0}
+  .asha-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
+  .asha-card{grid-template-columns:120px 1fr}
+  .asha-big{width:120px;height:120px}
+  .asha-copy{margin-top:18px}
+  .asha-copy p{font-size:17px}
+  .weekly{display:grid;grid-template-columns:1fr 1.1fr;gap:0 44px;align-items:start}
+  .calc{margin-top:0;padding:24px}
+  .chips{grid-template-columns:repeat(4,1fr)}
+  .price-list{grid-template-columns:repeat(4,1fr);max-width:none}
+  .close .lead{max-width:62ch}
+  .close .kicker{padding-right:0}
+  .footer-cta{display:grid;grid-template-columns:1fr minmax(0,46ch);align-items:end;gap:14px 40px;padding:4px 4px 28px}
+  .footer-cta h2{grid-row:span 2;align-self:center}
+  .footer-cta p{margin:0}
+  .footer-cta .button{margin:0;justify-self:start}
+}
+.wk-sizes li small{font:600 12px/1.2 system-ui,sans-serif;color:#55553A}
+.footer-copy{margin:18px 0 0;font-size:13px;color:rgba(255,250,240,.62)}
+
+/* original Atulyash logo (mark + wordmark from atulyash.com), never cropped or recoloured */
+.brand{flex-direction:row;gap:5px}
+.mast .brand img{object-fit:contain;object-position:center}
+.mast .brand img.lmark{width:auto;height:30px}
+.mast .brand img.lword{width:auto;height:33px}
+@media (min-width:900px){.mast .brand img.lmark{height:38px}.mast .brand img.lword{height:42px}}
+.footer-brand .flogo{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:14px;background:#FFFAF0}
+.footer-brand .flogo img{width:auto;object-fit:contain;filter:none;opacity:1}
+.footer-brand .flogo img.lmark{height:34px}
+.footer-brand .flogo img.lword{height:38px}
+
+/* top block: two sub-headings with space between, facts as three points */
+.hero .purest{margin:22px 0 0;max-width:19ch}
+.hero .purest+.purest{margin-top:16px}
+.hero ul.hero-facts{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;max-width:34ch}
+.hero ul.hero-facts li{position:relative;padding-left:18px;font-size:14.5px;font-weight:600;line-height:1.4;color:#4A4A28}
+.hero ul.hero-facts li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--button)}
+.mo .hero .purest,.mo .hero .hero-facts{animation:fade .6s .18s ease both}
+@media (min-width:900px){.hero .purest{max-width:22ch}.hero ul.hero-facts li{font-size:15.5px}}
+
+/* "How often do you eat atta?" block (from the 4-pager), replaces the dark green questions card */
+.meals .q.often{background:#3F8A3D;text-align:center;padding:26px 20px 20px}
+.meals .q.often h3{font-size:30px;line-height:1.05;color:#FFFAF0}
+.meals .q.often .of-lead{margin:12px auto 0;max-width:24ch;font-size:15.5px;line-height:1.4;color:#F1F6EA}
+.meals .q.often .of-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:18px 0 0;padding:0;list-style:none}
+.meals .q.often .of-nums li{display:flex;flex-direction:column;align-items:center;font-size:14.5px;line-height:1.2;color:var(--sun)}
+.meals .q.often .of-nums b{font:700 44px/1 Georgia,"Times New Roman",serif;letter-spacing:-.03em;color:var(--sun)}
+.meals .q.often .of-q{margin:20px auto 0;max-width:22ch;font:400 19px/1.35 Georgia,"Times New Roman",serif;color:#FFFAF0}
+.meals .q.often .of-ask{margin:10px auto 0;max-width:24ch;font:italic 400 19px/1.35 Georgia,"Times New Roman",serif;color:var(--sun)}
+.meals .q.often .of-note{margin:16px 0 0;font-size:12.5px;color:#DCE8D2}
+@media (min-width:900px){.meals .q.often{padding:32px 28px 24px}.meals .q.often h3{font-size:36px}.often .of-nums b{font-size:52px}}
+
+/* Know your atta: five cards from the 4-pager (problem on top, the Atulyash way below), swipe sideways */
+.kc-nav{justify-content:flex-end;align-items:center;margin:18px 0 10px}
+.kc-count{min-width:44px;text-align:center;font:700 14px/1 system-ui,sans-serif;color:var(--ink)}
+.kcards{display:grid;grid-auto-flow:column;grid-auto-columns:90%;gap:12px;margin:0 -20px;padding:4px 20px 14px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.kcards::-webkit-scrollbar{display:none}
+.kcard{scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:22px 22px 22px 8px;background:#fff;
+  box-shadow:0 0 0 1px rgba(63,138,61,.28),0 1px 2px rgba(60,40,0,.12),0 10px 22px rgba(60,40,0,.14)}
+.kc-top{padding:20px 16px 18px;text-align:center}
+.kc-top h3{margin:0 auto;max-width:13ch;font:700 25px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.02em;color:#B8261C}
+.kcard img{display:block;width:calc(100% + 32px);max-width:none;height:auto;margin:14px -16px 0}
+.kc-top p,.kc-ours p{margin:14px 0 0;font-size:15px;line-height:1.5;color:#34341F}
+.kc-ours{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 16px 18px;text-align:center;background:#E7F1DA}
+.kcard .kc-ours img.kc-logo{width:150px;margin:0;object-fit:contain}
+.kc-ours p.kc-b{margin-top:12px;font:700 18px/1.3 Georgia,"Times New Roman",serif;color:var(--ink)}
+.kc-ours p.kc-b+p{margin-top:6px}
+.kc-link{display:block;margin-top:auto;padding-top:14px;font-size:13.5px;line-height:1.4;color:#B8261C;text-decoration:none}
+.kc-link b{display:block;font-size:15px;color:#B8261C}
+.kc-vid{display:flex;align-items:center;gap:10px;text-align:left}
+.kc-play{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#B8261C;color:#fff}
+.kc-play svg{width:16px;height:16px;margin-left:2px}
+.kc-link:focus-visible{outline:3px solid var(--button);outline-offset:3px;border-radius:8px}
+@media (hover:hover){.kc-link:hover b{text-decoration:underline}}
+@media (min-width:900px){
+  .kcards{grid-auto-columns:340px;gap:16px;margin:0 -48px;padding:4px 48px 16px;scroll-padding:0 48px}
+  .kc-top h3{font-size:28px}
+}
+
+/* calculator block line + Our Packets block */
+.weekly p.wk-also{margin:12px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,8.4vw,42px);font-weight:700;line-height:1.02;letter-spacing:-.04em;color:var(--ink)}
+.packets{text-align:left}
+.packets .wk-sizes{margin-top:18px}
+@media (min-width:900px){.packets{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <details class="menu" data-menu>
+    <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+    <nav aria-label="Main"><a href="#know">Know your atta</a><a href="know/">Full atta guide</a><a href="#film">How we make it</a><a href="#asha">Dr. Asha Kawatra</a><a href="#weekly">Why weekly</a><a href="#price">Why ₹120 a kg</a></nav>
+  </details>
+  <a class="brand" href="#top" aria-label="Atulyash, atta in its purest form"><img class="lmark" src="../img/logo/brand-mark.webp" alt="" width="630" height="550"><img class="lword" src="../img/logo/brand-wordmark.webp" alt="" width="900" height="220"></a>
+  <a class="button mast-order" href="#order" data-order><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7 3 21h18L19 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Order Atulyash Atta</span></a>
+</header>
+
+<main id="main">
+<div class="field-gap" aria-hidden="true"></div>
+
+<section class="panel y hero" id="top" aria-labelledby="hero-h">
+  <div>
+    <h1 id="hero-h">Atta deserves <em>respect.</em></h1>
+    <p class="purest">Eaten every day. Rarely questioned with the seriousness it deserves.</p>
+    <p class="purest">Atulyash brings that seriousness back.</p>
+    <ul class="hero-facts">
+      <li>Single-origin MP Sharbati</li>
+      <li>Natural stone slow milling</li>
+      <li>Freshly milled the previous day, delivered the next morning</li>
+    </ul>
+    <div class="acts"><a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="#know">Know your atta</a></div>
+  </div>
+  <div class="art">
+    <img class="sprig" src="../img/gk/sprig-400.webp" srcset="../img/gk/sprig-400.webp 400w, ../img/gk/sprig-660.webp 660w" sizes="(min-width: 1228px) 330.4px, (min-width: 900px) calc(28vw - 13.44px), calc(56vw - 20.16px)" alt="" width="900" height="645">
+    <img class="pack" src="../img/pack-330.webp" srcset="../img/pack-330.webp 330w, ../img/pack-550.webp 550w" sizes="(min-width: 1228px) 271.4px, (min-width: 900px) calc(23vw - 11.04px), calc(46vw - 16.56px)" alt="Atulyash whole wheat atta pack" width="900" height="1334" fetchpriority="high">
+    <img class="grain" src="../img/gk/grain-240.webp" srcset="../img/gk/grain-240.webp 240w, ../img/gk/grain-404.webp 404w" sizes="(min-width: 1228px) 200.6px, (min-width: 900px) calc(17vw - 8.16px), calc(34vw - 12.24px)" alt="" width="1100" height="591">
+    <img class="flour" src="../img/gk/flour-216.webp" srcset="../img/gk/flour-216.webp 216w, ../img/gk/flour-354.webp 354w" sizes="(min-width: 1228px) 177px, (min-width: 900px) calc(15vw - 7.2px), calc(30vw - 10.8px)" alt="" width="700" height="724">
+    <img class="roti" src="../img/gk/plate-288.webp" srcset="../img/gk/plate-288.webp 288w, ../img/gk/plate-472.webp 472w" sizes="(min-width: 1228px) 236px, (min-width: 900px) calc(20vw - 9.6px), calc(40vw - 14.4px)" alt="" width="1000" height="1012">
+  </div>
+</section>
+
+<div class="vgap"><button class="veer l" type="button" data-pose="wave" data-say="Namaste! I am Veer. Come, let us take a closer look at your atta." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+
+<section class="panel w meals" id="aware" aria-labelledby="meals-h">
+  <div class="meals-copy">
+    <p class="kicker">Awareness is no longer optional</p>
+    <h2 id="meals-h">What you eat every day <em>deserves a closer look.</em></h2>
+    <p>Food adulteration and quality compromises are real. You cannot control everything your family eats. You will eat outside. You will depend on ingredients and systems you do not control.</p>
+    <p>But there is one everyday essential you can choose with far greater clarity now: your atta.</p>
+  </div>
+  <div class="gallery">
+    <img class="main" loading="lazy" decoding="async" src="../img/gk/home-thali.webp" alt="A steel thali with chapatis, dal and seasonal vegetables" width="512" height="512">
+    <img loading="lazy" decoding="async" src="../img/gk/kneading-320.webp" srcset="../img/gk/kneading-320.webp 320w, ../img/gk/kneading.webp 512w" sizes="(min-width: 1228px) 291px, (min-width: 900px) calc(28.26vw - 56px), calc(50vw - 42px)" alt="Hands kneading whole-wheat dough" width="512" height="512">
+    <img loading="lazy" decoding="async" src="../img/gk/tawa-320.webp" srcset="../img/gk/tawa-320.webp 320w, ../img/gk/tawa.webp 512w" sizes="(min-width: 1228px) 291px, (min-width: 900px) calc(28.26vw - 56px), calc(50vw - 42px)" alt="A phulka cooking on a cast-iron tawa" width="512" height="512">
+  </div>
+  <div class="q often">
+    <h3>How often do you eat atta?</h3>
+    <p class="of-lead">If you eat roti or paratha twice a day, that means:</p>
+    <ul class="of-nums">
+      <li><b data-n="2">2</b>times a day</li>
+      <li><b data-n="14">14</b>times a week</li>
+      <li><b data-n="60">60</b>times a month*</li>
+      <li><b data-n="730">730</b>times a year*</li>
+    </ul>
+    <p class="of-q">We question the occasional burger or pizza.</p>
+    <p class="of-ask">How much thought do we give the atta we eat every day?</p>
+    <p class="of-note">*Based on a 30-day month and a 365-day year.</p>
+  </div>
+</section>
+
+<div class="vgap m"><div class="vlie lf"><button class="veer l" type="button" data-pose="lie" data-say="Soft rotis every day. That is the dream." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div></div>
+
+<section class="panel y way journey" id="know" aria-labelledby="way-h">
+  <p class="kicker">Know your atta</p>
+  <h2 id="way-h">Everyday atta may carry compromises <em>you cannot see.</em></h2>
+  <div class="kc-nav films-nav"><button type="button" class="kprev" aria-label="Previous" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="kc-count" aria-live="polite">1 / 5</span><button type="button" class="knext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="kcards" role="list" aria-label="Five things everyday atta may not tell you">
+    <article class="kcard" role="listitem">
+      <div class="kc-top">
+        <h3>Lower grade wheat. Lower cost atta.</h3>
+        <img src="../img/cards/wheat-low.webp" alt="A sack of lower-grade wheat" width="720" height="723" loading="lazy" decoding="async">
+        <p>Choosing cheaper, lower-grade wheat reduces the mill&#8217;s raw-material cost. Once the grain is milled into flour, its original quality is harder for you to judge. A low price deserves a question: what wheat was chosen to make this atta?</p>
+      </div>
+      <div class="kc-ours">
+        <img class="kc-logo" src="../img/logo/brand-wordmark.webp" alt="Atulyash" width="900" height="220" loading="lazy">
+        <img src="../img/cards/wheat-sharbati.webp" alt="A sack of golden MP Sharbati wheat" width="720" height="718" loading="lazy" decoding="async">
+        <p class="kc-b">100% Single-Origin MP Sharbati.</p><p>No mixing with cheaper wheat varieties. Optically sorted, followed by multi-stage cleaning at our plant.</p>
+        <a class="kc-link" href="#asha"><b>Dr Asha Kawatra: our guiding light</b>PhD in Foods &amp; Nutrition. Former Professor &amp; Head, Foods &amp; Nutrition, Chaudhary Charan Singh Haryana Agricultural University</a>
+      </div>
+    </article>
+    <article class="kcard" role="listitem">
+      <div class="kc-top">
+        <h3>&#8220;Chakki&#8221; does not tell you which stone.</h3>
+        <img src="../img/cards/stone-emery.webp" alt="A manufactured emery stone beside its abrasive grit" width="720" height="477" loading="lazy" decoding="async">
+        <p>Taking your own wheat to a chakki answers one question: which wheat goes in. The milling surface deserves equal attention. Emery stones are manufactured by bonding abrasive materials together. Ask your chakki: is your wheat being milled on natural stone or manufactured emery?</p>
+      </div>
+      <div class="kc-ours">
+        <img class="kc-logo" src="../img/logo/brand-wordmark.webp" alt="Atulyash" width="900" height="220" loading="lazy">
+        <img src="../img/cards/stone-pahadi.webp" alt="A natural Pahadi millstone beside rough stone" width="720" height="466" loading="lazy" decoding="async">
+        <p class="kc-b">Natural Pahadi Stone.</p><p>No emery stones. No steel rollers.</p>
+        <a class="kc-link kc-vid" href="https://www.youtube.com/watch?v=PzP9nVrr2Tk" target="_blank" rel="noopener"><span class="kc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>Why the milling method matters</b>Watch what Dr Asha says</span></a>
+      </div>
+    </article>
+    <article class="kcard" role="listitem">
+      <div class="kc-top">
+        <h3>92&#176;C. Before your kitchen.</h3>
+        <img src="../img/cards/heat-cftri.webp" alt="Research excerpt from the Central Food Technological Research Institute: whole wheat flour exiting the disc mill was 92 degree C, and 72 degree C in the collection tray" width="720" height="534" loading="lazy" decoding="async">
+        <p>The findings went beyond temperature. Under the study&#8217;s milling conditions, researchers recorded 12.1% starch damage versus 4.5% in the minimal-heat control, alongside changes in protein fractions. How your atta is milled matters.</p>
+      </div>
+      <div class="kc-ours">
+        <img class="kc-logo" src="../img/logo/brand-wordmark.webp" alt="Atulyash" width="900" height="220" loading="lazy">
+        <img src="../img/cards/heat-stone.webp" alt="Wheat being milled slowly on a natural stone chakki" width="720" height="526" loading="lazy" decoding="async">
+        <p class="kc-b">Deliberately slow, cold milling on Natural Pahadi Stone.</p>
+        <a class="kc-link kc-vid" href="https://www.youtube.com/watch?v=rEaM-MX7zoc" target="_blank" rel="noopener"><span class="kc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>High speed and milling heat</b>Watch what Dr Asha says</span></a>
+      </div>
+    </article>
+    <article class="kcard" role="listitem">
+      <div class="kc-top">
+        <h3>Chokar stripped out. Sold separately.</h3>
+        <img src="../img/cards/chokar-stripped.webp" alt="A mill separating flour from chokar, with the chokar bagged to be sold separately" width="720" height="547" loading="lazy" decoding="async">
+        <p>Chokar is wheat&#8217;s fibre-rich outer layer. It has commercial value as a separate product. When a mill removes it for separate sale, some of the grain&#8217;s natural dietary fibre leaves your atta with it. Ask whether the whole grain remains in your flour.</p>
+      </div>
+      <div class="kc-ours">
+        <img class="kc-logo" src="../img/logo/brand-wordmark.webp" alt="Atulyash" width="900" height="220" loading="lazy">
+        <img src="../img/cards/chokar-kept.webp" alt="Whole-wheat atta from a stone mill with the chokar retained" width="720" height="534" loading="lazy" decoding="async">
+        <p class="kc-b">Full chokar retained.</p><p>We do not remove it to sell separately. Bran, germ and endosperm stay together.</p>
+        <a class="kc-link kc-vid" href="https://www.youtube.com/watch?v=FTo3DuW3ksk" target="_blank" rel="noopener"><span class="kc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>Why chokar matters</b>Watch what Dr Asha says</span></a>
+      </div>
+    </article>
+    <article class="kcard" role="listitem">
+      <div class="kc-top">
+        <h3>Shelf life of 3 months. Freshness fades.</h3>
+        <img src="../img/cards/fresh-3month.webp" alt="An atta pouch marked best before 3 months beside three monthly calendars" width="720" height="512" loading="lazy" decoding="async">
+        <p>Atta does not wait for its expiry date to change. After milling, its natural oils can break down and oxidise during storage, affecting aroma and flavour. A three-month shelf life does not mean the atta remains unchanged for three months.</p>
+      </div>
+      <div class="kc-ours">
+        <img class="kc-logo" src="../img/logo/brand-wordmark.webp" alt="Atulyash" width="900" height="220" loading="lazy">
+        <img src="../img/cards/fresh-week.webp" alt="The Atulyash 2 kg pack between calendars marked day 1 milled and day 2 delivered" width="720" height="502" loading="lazy" decoding="async">
+        <p class="kc-b">Inspired by our ancestors&#8217; milling tradition.</p><p>Your week&#8217;s requirement. Milled the previous day. Delivered the next morning.</p>
+        <a class="kc-link kc-vid" href="https://www.youtube.com/watch?v=cua0_aQ-UY0" target="_blank" rel="noopener"><span class="kc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>Why freshly consumed atta matters</b>Watch what Dr Asha says</span></a>
+      </div>
+    </article>
+  </div>
+  <div class="after"><a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="know/">Read the full guide</a></div>
+</section>
+
+<div class="gap" aria-hidden="true"></div>
+
+<section class="panel w film-panel" id="film" aria-labelledby="film-h">
+  <div>
+    <p class="kicker">How we make it</p>
+    <h2 id="film-h">A different way <em>to think about atta.</em></h2>
+    <p class="film-lede">To see how your atta is made, from the wheat to your door, watch our film.</p>
+  </div>
+  <div class="film-hero"><iframe src="https://www.youtube-nocookie.com/embed/3mXae8undRI?rel=0" title="The Atulyash film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</section>
+
+<div class="vgap s"><div class="vpeek"><button class="veer r" type="button" data-pose="peek" data-say="Dr. Asha answers your atta questions. Perfect with chai." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div></div>
+
+<section class="panel y journal" id="asha" aria-labelledby="asha-h">
+  <p class="kicker">A guiding light for Atulyash</p>
+  <h2 id="asha-h">Everyday food deserves <em>extraordinary thought.</em></h2>
+  <div class="asha-wrap">
+    <div class="asha-card">
+      <img class="asha-big" loading="lazy" decoding="async" src="../img/films/asha-320.webp" alt="Dr. Asha Kawatra" width="160" height="160">
+      <div><p class="asha-role">Foods &amp; Nutrition</p><h3>Dr. Asha <span class="keep">Kawatra</span></h3><p>An accomplished Nutrition Expert and Visionary Academic Leader.</p></div>
+      <ol class="creds">
+        <li>Doctorate in Foods &amp; Nutrition.</li>
+        <li>A highly decorated scholar, topper throughout B.Sc., M.Sc. and Ph.D., earning two prestigious gold medals.</li>
+        <li>35 years of excellence in Foods &amp; Nutrition teaching, research and extension work.</li>
+        <li>Former Professor and Head, Department of Foods &amp; Nutrition, CCS HAU, Hisar.</li>
+        <li>Former Dean of Postgraduate Studies at CCS HAU, Hisar and MHU, Karnal.</li>
+      </ol>
+    </div>
+    <div class="asha-copy">
+      <p>At Atulyash, we believe that the foods we consume most often deserve deeper attention, from their source and processing to what they retain and how fresh they reach our homes.</p>
+      <p>Dr. Asha Kawatra’s lifelong work in Foods &amp; Nutrition brings depth, knowledge and perspective to these very questions.</p>
+      <p>Her wisdom inspires us to question more, understand better and approach everyday food with greater respect.</p>
+    </div>
+  </div>
+  <div class="jhead">
+    <h3 class="films-h">Watch the films</h3>
+    <div class="films-nav"><button type="button" class="fprev" aria-label="Previous film" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fnext" aria-label="Next film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="films" role="list" aria-label="Films with Dr. Asha Kawatra">
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=pj7Y9ffc7IQ"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/pj7Y9ffc7IQ.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Full conversation</span><span class="ft">Food. Nutrition. A healthier tomorrow.</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=Z2dWNr6ez7E"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/Z2dWNr6ez7E.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 1 of 6</span><span class="ft">Why milling method matters</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=rEaM-MX7zoc"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/rEaM-MX7zoc.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 2 of 6</span><span class="ft">High-speed milling and atta</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=PzP9nVrr2Tk"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/PzP9nVrr2Tk.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 3 of 6</span><span class="ft">Stone-ground vs. roller-milled</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=cua0_aQ-UY0"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/cua0_aQ-UY0.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 4 of 6</span><span class="ft">How fresh should atta be?</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=QQWG7bTq18E"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/QQWG7bTq18E.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 5 of 6</span><span class="ft">Is gluten bad for everyone?</span></a></div>
+    <div class="film" role="listitem"><a href="https://www.youtube.com/watch?v=FTo3DuW3ksk"><span class="fth"><img loading="lazy" decoding="async" src="../img/films/FTo3DuW3ksk.webp" alt="" width="560" height="315"><span class="fplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></span><span class="fn">Short film 6 of 6</span><span class="ft">Why bran belongs in atta</span></a></div>
+  </div>
+</section>
+
+<div class="vgap"><button class="veer r" type="button" data-pose="idle" data-say="Tell me your daily rotis. I will work out your week." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+
+<section class="panel w weekly" id="weekly" aria-labelledby="weekly-h">
+  <div>
+    <p class="kicker">Why weekly</p>
+    <h2 id="weekly-h">You buy milk fresh. <em>Why store atta for a month or more?</em></h2>
+    <p class="wk-also">Order fresh atta every week.</p>
+  </div>
+  <div class="calc" data-calc>
+    <h3>Estimate your weekly atta requirement</h3>
+    <label class="lbl" for="rotis">How many rotis on a usual day?</label>
+    <div class="stepper"><button type="button" data-step="-1" aria-label="One roti fewer">−</button><input id="rotis" type="number" inputmode="numeric" min="1" max="200" value="8"><button type="button" data-step="1" aria-label="One roti more">+</button><span>rotis a day</span></div>
+    <fieldset>
+      <legend class="lbl">Add a little extra for parathas and pooris</legend>
+      <div class="chips">
+        <label><input type="radio" name="extra" value="15" checked><b>+15%</b>Occasional extras</label>
+        <label><input type="radio" name="extra" value="20"><b>+20%</b>Moderate extras</label>
+        <label><input type="radio" name="extra" value="25"><b>+25%</b>Regular extras</label>
+        <label><input type="radio" name="extra" value="30"><b>+30%</b>Frequent extras</label>
+      </div>
+    </fieldset>
+    <div class="result">
+      <p class="rl">Estimated weekly need</p>
+      <p class="kg"><b data-kg>1.93</b> <small>kg</small></p>
+      <p data-month>About 7.7 kg over 4 weeks</p>
+      <p class="plan" data-plan aria-live="polite">Suggested: 2 kg every week, ₹240 a delivery.</p>
+      <a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <p class="how"><b>How we calculate:</b> <span data-how>8 rotis a day × 30 g a roti × 7 days + 15% extra</span>. One medium roti uses about 30 g of atta. The extra allows for parathas, pooris and special meals. This is an estimate, your household use may vary. We suggest the smallest weekly quantity that fully covers it.</p>
+  </div>
+</section>
+
+<section class="panel y packets" id="packets" aria-labelledby="packets-h">
+  <div>
+  <p class="kicker">Our packets</p>
+  <h2 id="packets-h">Our <em>Packets</em></h2>
+    <ul class="wk-sizes" aria-label="Weekly quantities and prices"><li>2 kg<small>₹240</small></li><li>3 kg<small>₹360</small></li><li>4 kg<small>₹480</small></li><li>5 kg<small>₹600</small></li><li>6 kg<small>₹720</small></li><li>7 kg<small>₹840</small></li><li>8 kg<small>₹960</small></li><li>9 kg<small>₹1,080</small></li><li>10 kg<small>₹1,200</small></li></ul>
+    <p class="wk-note">Choose the total quantity you need each week, from 2 kg to 10 kg. We fulfil it using convenient 1 kg and 2 kg packets.</p>
+  </div>
+  <div>
+    <div class="buy-ways">
+      <div><b>Subscribe weekly</b><p>Freshly milled for your chosen weekly delivery day.</p></div>
+      <div><b>Try Atulyash once</b><p>One-time purchase. No subscription.</p></div>
+    </div>
+    <h3 class="wk-h">How weekly works</h3>
+    <ol class="wk-steps"><li>Count your household’s daily rotis.</li><li>Add a practical buffer for other atta dishes.</li><li>See the weekly plan that best fits your need.</li><li>Choose your preferred weekly delivery day when you order.</li></ol>
+  </div>
+</section>
+
+<div class="vgap"><button class="veer l" type="button" data-pose="thumb" data-say="₹120 a kg. Here is what goes into it." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+
+<section class="panel y close" id="price" aria-labelledby="price-h">
+  <div class="sticker" aria-hidden="true"><span><b>₹120</b>a kg</span></div>
+  <p class="kicker">Why ₹120 a kg</p>
+  <h2 id="price-h">Slow-milled. Pure. <em>Fresh.</em></h2>
+  <p class="lead">Made from one carefully selected wheat and milled slowly, for homes that want to know what goes into their everyday roti. Every pack contains the same Atulyash atta: 100% MP Sharbati wheat, carefully cleaned, slow-milled on natural stone and packed with its natural chokar intact.</p>
+  <ul class="price-list">
+    <li><b>The wheat</b>Single-origin MP Sharbati. No blending with other wheat varieties.</li>
+    <li><b>The milling</b>Natural stone chakkis, milled slowly in small batches.</li>
+    <li><b>The handling</b>Controlled handling and automated packing in a clean environment.</li>
+    <li><b>The freshness</b>Freshly milled the previous day, delivered the next morning.</li>
+  </ul>
+  <a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</section>
+</main>
+<footer class="panel site-footer" aria-label="Atulyash footer">
+  <div class="footer-cta">
+    <h2>Bring home atta <em>in its purest form.</em></h2>
+    <p>Freshly milled and delivered weekly, so your atta reaches you closer to when it is meant to be consumed.</p>
+    <a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="footer-app">
+    <div class="footer-app-copy">
+      <span class="footer-app-icon" aria-hidden="true"><img src="../img/logo/brand-mark.webp" alt="" width="40" height="35" loading="lazy" decoding="async"></span>
+      <div class="footer-app-title">
+        <p class="footer-label">ATULYASH MOBILE APP</p>
+        <h2><span>Your deliveries. Your schedule.</span> <em>One app.</em></h2>
+      </div>
+    </div>
+    <div class="footer-stores">
+      <div class="footer-store" role="group" aria-disabled="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M3 2.5a1.6 1.6 0 0 0-.5 1.2v16.6c0 .5.2.9.5 1.2l9.4-9.5Z"/>
+          <path fill="#34A853" d="M3 2.5c.5-.5 1.2-.5 1.9-.1l11.4 6.5-3.9 3.1Z"/>
+          <path fill="#FBBC04" d="m16.3 8.9 4.4 2.5c.6.3.6.9 0 1.2l-4.4 2.5-3.9-3.1Z"/>
+          <path fill="#EA4335" d="m12.4 12 3.9 3.1L4.9 21.6c-.7.4-1.4.4-1.9-.1Z"/>
+        </svg>
+        <span><small>Coming soon on</small>Google Play</span>
+      </div>
+      <div class="footer-store" role="group" aria-disabled="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M17.05 12.54c.03 3.02 2.65 4.03 2.68 4.04-.02.07-.42 1.44-1.39 2.85-.84 1.22-1.71 2.44-3.08 2.46-1.35.03-1.78-.8-3.32-.8s-2.02.78-3.3.83c-1.32.05-2.33-1.32-3.18-2.54-1.73-2.5-3.05-7.06-1.28-10.14.88-1.53 2.45-2.5 4.15-2.52 1.3-.03 2.53.88 3.33.88.8 0 2.3-1.08 3.88-.92.66.03 2.5.27 3.69 2.02-.1.06-2.21 1.29-2.18 3.84ZM14.54 5.01c.7-.85 1.18-2.03 1.05-3.2-1.02.04-2.25.68-2.98 1.53-.66.75-1.23 1.95-1.08 3.1 1.13.09 2.29-.57 3.01-1.43Z"/>
+        </svg>
+        <span><small>Coming soon on</small>App Store</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-details">
+    <div class="footer-contact">
+      <p class="footer-label">CUSTOMER CARE</p>
+      <div class="footer-contact-row">
+        <a class="footer-phone" href="tel:+919818588996">+91 98185 88996</a>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/atulyashfoods/" aria-label="Atulyash on Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="17.4" cy="6.7" r="1.1" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/p/Atulyash-61590744692965/" aria-label="Atulyash on Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M14 21v-8h2.7l.4-3.1H14v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H8V13h2.6v8Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="footer-policies" aria-label="Policies">
+      <ul>
+        <li><a href="https://atulyash.com/legal/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></li>
+        <li><a href="https://atulyash.com/legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></li>
+        <li><a href="https://atulyash.com/legal/atulyash-cancellation-return-refund-policy-27-aug.docx" target="_blank" rel="noopener">Cancellation, Return &amp; Refund Policy</a></li>
+        <li><a href="https://atulyash.com/legal/atulyash-rider-app-terms-of-use-27-aug.docx" target="_blank" rel="noopener">Rider App Terms of Use</a></li>
+        <li><a href="https://atulyash.com/legal/atulyash-rider-privacy-notice-27-aug.docx" target="_blank" rel="noopener">Rider Privacy Notice</a></li>
+        <li><span>Delivery / Shipping Policy</span></li>
+      </ul>
+    </nav>
+  </div>
+  <blockquote class="footer-belief"><p class="footer-label">Our belief</p><p>“This is not about adding more. It is about refusing what does not belong.”</p></blockquote>
+  <div class="footer-brand">
+    <div><span class="flogo"><img class="lmark" src="../img/logo/brand-mark.webp" alt="" width="630" height="550" loading="lazy"><img class="lword" src="../img/logo/brand-wordmark.webp" alt="Atulyash: Incomparable Purity. No Compromise." width="900" height="220" loading="lazy"></span><p class="footer-tag">Bringing respect, discipline and freshness back to the atta we eat every day.</p></div>
+    <span class="footer-label">Delhi NCR</span>
+  </div>
+  <p class="footer-copy">© 2026 Atulyash Foods Private Limited. All rights reserved.</p>
+</footer>
+<script src="../core.js"></script>
+
+<script>
+(()=>{
+const H=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)return;
+H.classList.add('mo');
+/* stagger children inside each panel */
+['.gallery img','.meals .q','.price-list li'].forEach(sel=>
+  document.querySelectorAll(sel).forEach(el=>{el.classList.add('rise');el.style.setProperty('--i',[...el.parentNode.children].indexOf(el));}));
+document.querySelectorAll('.art img').forEach((el,i)=>el.style.setProperty('--i',i));
+document.querySelectorAll('.facts li svg *').forEach(p=>p.setAttribute('pathLength','1'));
+setTimeout(()=>H.classList.add('ready'),1600);
+/* reveal panels as they arrive */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+const motion=new IntersectionObserver(entries=>entries.forEach(entry=>
+  entry.target.classList.toggle('motion-visible',entry.isIntersecting)));
+document.querySelectorAll('.panel').forEach(panel=>{
+  io.observe(panel);
+  motion.observe(panel);
+  panel.addEventListener('focusin',()=>panel.classList.add('in'),{once:true});
+});
+/* scroll-linked bits */
+const hero=document.querySelector('.hero'), mast=document.querySelector('.mast');
+let frame=0, drift=-1, small;
+function onScroll(){
+  frame=0;
+  const y=scrollY, offset=Math.round(Math.max(0,Math.min(900,y))), compact=y>40;
+  if(offset!==drift){hero.style.setProperty('--hy',offset);drift=offset;}
+  if(compact!==small){mast.classList.toggle('small',compact);small=compact;}
+}
+addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(onScroll);},{passive:true});
+onScroll();
+})();
+</script>
+<script>
+(()=>{
+const H=document.documentElement, reduce=!H.classList.contains('mo');
+/* headings arrive word by word */
+document.querySelectorAll('main h2').forEach(h=>{let n=0;
+  const walk=el=>[...el.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+        const s=document.createElement('span');s.className='w';s.style.setProperty('--w',n++);s.textContent=p;f.appendChild(s);});
+      c.replaceWith(f);}
+    else if(c.nodeType===1) walk(c);});
+  walk(h);});
+})();
+</script>
+<script>
+(()=>{
+/* the way: the line fills to a point just below the middle of the screen; steps light as it reaches them,
+   and the traveller at its tip turns from wheat into grain, stone, pack, morning and rider */
+const H=document.documentElement, reduce=!H.classList.contains('mo');
+const path=document.getElementById('jpath'); if(!path)return;
+const lis=[...path.querySelectorAll('li')], trav=path.querySelector('.jtrav'), icons=[...trav.querySelectorAll('svg')], stone=trav.querySelector('.jstone');
+const panel=path.closest('.panel');
+let nodes=[], top=0, screenLine=0, dirty=true, frame=0;
+let current=-2, litThrough=-1, lastTip, stoneAngle;
+function render(){
+  frame=0;
+  const y=scrollY;
+  let geometryChanged=false;
+  if(dirty){
+    dirty=false;
+    geometryChanged=true;
+    nodes=lis.map(li=>{const im=li.querySelector('img');return li.offsetTop+im.offsetTop+im.offsetHeight/2;});
+    top=0;
+    for(let el=path;el;el=el.offsetParent)top+=el.offsetTop;
+    screenLine=innerHeight*.58;
+  }
+  const first=nodes[0], last=nodes[nodes.length-1], position=y+screenLine-top;
+  if(geometryChanged){
+    path.style.setProperty('--t0',first+'px');
+    path.style.setProperty('--len',(last-first)+'px');
+  }
+  if(reduce){
+    if(litThrough<0){lis.forEach(li=>li.classList.add('lit'));litThrough=lis.length-1;}
+    return;
+  }
+  const tip=Math.max(first,Math.min(last,position));
+  if(tip!==lastTip||geometryChanged){
+    path.style.setProperty('--progress',(tip-first)/Math.max(1,last-first));
+    trav.style.setProperty('--tip',tip+'px');
+    lastTip=tip;
+    const reached=nodes.findLastIndex(node=>node<=tip+2);
+    if(reached!==litThrough){lis.forEach((li,i)=>li.classList.toggle('lit',i<=reached));litThrough=reached;}
+  }
+  const active=position<first-40?-1:litThrough;
+  if(active!==current){
+    lis.forEach((li,i)=>li.classList.toggle('on',i===active));
+    const ic=+(lis[Math.max(0,active)].dataset.ic||0);
+    icons.forEach((icon,i)=>icon.classList.toggle('on',i===ic));
+    current=active;
+  }
+  if(stone&&current>=0&&lis[current].dataset.ic==='2'){
+    const angle=(y*.6)%360;
+    if(angle!==stoneAngle){stone.style.transform=`rotate(${angle}deg)`;stoneAngle=angle;}
+  }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(render);}
+function invalidate(){dirty=true;schedule();}
+const resize=new ResizeObserver(invalidate);
+[document.querySelector('main'),panel,path,...lis].forEach(el=>resize.observe(el));
+addEventListener('resize',invalidate);
+addEventListener('load',invalidate);
+if(!reduce)addEventListener('scroll',schedule,{passive:true});
+schedule();
+})();
+</script>
+<script>
+(()=>{
+const H=document.documentElement, reduce=!H.classList.contains('mo'), NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+/* hero headline words */
+const h1=document.querySelector('.hero h1');let n=0;
+const walk=el=>[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+    const s=document.createElement('span');s.className='w';s.style.setProperty('--w',n++);s.textContent=p;f.appendChild(s);});c.replaceWith(f);}
+  else if(c.nodeType===1)walk(c);});
+walk(h1);
+
+/* morning to evening */
+const dusk=document.createElement('div');dusk.className='dusk';dusk.setAttribute('aria-hidden','true');document.body.prepend(dusk);
+
+/* the golden thread: runs down the side gutters of each panel and crosses over in the gaps */
+const main=document.getElementById('main'), svg=mk('svg',{class:'thread','aria-hidden':'true'});
+main.prepend(svg);
+const ghost=mk('path',{class:'th-ghost'},svg), th=mk('path',{class:'th'},svg);
+const bead=mk('g',{},svg);
+mk('ellipse',{class:'bead',rx:5.5,ry:3.4},bead);mk('path',{d:'M-4.5 .8Q0 2.8 4.5 .8',fill:'none',stroke:'#8A5A12','stroke-width':1},bead);
+const panels=[...main.querySelectorAll('.panel')];
+const measurePath=mk('path',{});
+let len=0, samples=[], top0=0, screenLine=0, maxScroll=1;
+let frame=0, dirty=true, lastLength, lastDusk;
+function build(){
+  const W=main.clientWidth, height=main.offsetHeight;
+  top0=0;
+  for(let el=main;el;el=el.offsetParent)top0+=el.offsetTop;
+  screenLine=innerHeight*.72;
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const ps=panels.map(p=>({t:p.offsetTop,b:p.offsetTop+p.offsetHeight,l:p.offsetLeft,r:p.offsetLeft+p.offsetWidth}));
+  const gx=p=>Math.max(5,p.l/2), gxr=p=>Math.min(W-5,p.r+(W-p.r)/2);
+  let side=0, d='', x=gx(ps[0]);
+  d=`M${x} ${ps[0].t+40}`;
+  ps.forEach((p,i)=>{
+    x=side?gxr(p):gx(p);
+    d+=` L${x} ${p.b-46}`;
+    const nx=ps[i+1];
+    if(nx){const ox=side?gx(nx):gxr(nx), mid=(p.b+nx.t)/2;
+      d+=` C${x} ${p.b+8} ${x} ${mid} ${(x+ox)/2} ${mid} S${ox} ${nx.t-8} ${ox} ${nx.t+46}`;side^=1;}
+    else{ /* end: a small bow */
+      const by=p.b+26; d+=` C${x} ${p.b} ${x} ${by} ${x+16} ${by} c14 0 22-14 10-20 c-12-6-18 8-10 20 c8 12 24 8 26-4 c2-12-14-14-18-2 c-4 12 6 22 18 26`;}
+  });
+  measurePath.setAttribute('d',d);
+  len=measurePath.getTotalLength();
+  samples=[];
+  let limit=-Infinity;
+  for(let l=0;;l=Math.min(len,l+12)){
+    const point=measurePath.getPointAtLength(l);
+    // The terminal bow loops upwards. Keep the reveal order along the path.
+    limit=Math.max(limit,point.y);
+    samples.push({l,x:point.x,y:point.y,limit});
+    if(l===len)break;
+  }
+  th.setAttribute('d',d);ghost.setAttribute('d',d);
+  th.style.strokeDasharray=len;
+  svg.setAttribute('viewBox',`0 0 ${W} ${height}`);
+  lastLength=undefined;
+}
+function draw(y){
+  if(samples.length<2)return;
+  const target=y+screenLine-top0;
+  let lo=1, hi=samples.length-1;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(samples[mid].limit<=target)lo=mid+1;
+    else hi=mid;
+  }
+  const a=samples[lo-1], b=samples[lo];
+  const mix=b.limit===a.limit?Number(target>=b.limit):Math.max(0,Math.min(1,(target-a.limit)/(b.limit-a.limit)));
+  const L=(a.l+(b.l-a.l)*mix).toFixed(1);
+  if(L===lastLength)return;
+  lastLength=L;
+  const x=a.x+(b.x-a.x)*mix, by=a.y+(b.y-a.y)*mix;
+  const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  th.style.strokeDashoffset=(len-L).toFixed(1);
+  bead.setAttribute('transform',`translate(${x.toFixed(1)} ${by.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+  bead.style.opacity=L>0&&L<len-2?1:0;
+}
+if(!reduce){
+  function render(){
+    frame=0;
+    const y=scrollY;
+    if(dirty){dirty=false;build();}
+    draw(y);
+    const shade=Math.min(1,Math.max(0,y/maxScroll)).toFixed(3);
+    if(shade!==lastDusk){dusk.style.setProperty('--tod',shade);lastDusk=shade;}
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(render);}
+  function invalidate(){dirty=true;schedule();}
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',invalidate);
+  addEventListener('load',invalidate);
+  const resize=new ResizeObserver(invalidate);
+  [main,...panels].forEach(p=>resize.observe(p));
+  schedule();
+}
+})();
+</script>
+<script>
+/* panels unroll from the top, so a closed panel is fully clipped and cannot be watched itself:
+   watch the gap just above each panel and open the panel when that gap comes into view (or is already passed) */
+(()=>{if(!document.documentElement.classList.contains('mo'))return;
+/* a panel the visitor has already passed (fast flick, reload part way down) opens at once instead of unrolling */
+const now=p=>{p.classList.add('now','in');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('now')));};
+const open=(p,instant)=>{if(!p)return;if(instant)now(p);else p.classList.add('in');};
+const gaps=[];
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const passed=e.boundingClientRect.bottom<0;
+  if(e.isIntersecting||passed){open(e.target._panel,passed);io.unobserve(e.target);}
+}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.panel:not(.hero)').forEach(p=>{const g=p.previousElementSibling;
+  if(g){g._panel=p;io.observe(g);gaps.push(g);}else open(p);});
+addEventListener('load',()=>setTimeout(()=>{if(scrollY<80)return;
+  gaps.forEach(g=>{if(g.getBoundingClientRect().top<innerHeight*.92){open(g._panel,true);io.unobserve(g);}});},0));
+})();
+</script>
+<script>
+/* film row: arrow buttons step one card, and switch off at either end */
+document.querySelectorAll('.films').forEach(row=>{
+  const box=row.closest('section'), prev=box.querySelector('.fprev'), next=box.querySelector('.fnext');
+  const cards=row.querySelectorAll('.film');
+  cards.forEach((c,i)=>c.style.setProperty('--i',i));
+  const step=()=>cards[0].offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||12);
+  const update=()=>{prev.disabled=row.scrollLeft<4;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;};
+  prev.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  next.addEventListener('click',()=>row.scrollBy({left:step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  row.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+});
+</script>
+<script>
+/* every "Order Atulyash Atta" button opens the Milk Master ordering site; set its address here */
+(()=>{const ORDER_URL='';if(!ORDER_URL)return;
+document.querySelectorAll('[data-order]').forEach(a=>{a.href=ORDER_URL;a.target='_blank';a.rel='noopener';});})();
+/* weekly requirement: rotis a day × 30 g × 7 days, plus the chosen extra; suggests the smallest weekly kg that covers it */
+(()=>{const c=document.querySelector('[data-calc]');if(!c)return;
+const inp=c.querySelector('#rotis'),kg=c.querySelector('[data-kg]'),mo=c.querySelector('[data-month]'),plan=c.querySelector('[data-plan]'),how=c.querySelector('[data-how]');
+const upd=()=>{const r=Math.max(0,Math.round(+inp.value)||0),b=+c.querySelector('input[name=extra]:checked').value;
+  const w=+(r*30*7*(1+b/100)/1000).toFixed(2),p=Math.max(2,Math.ceil(w));
+  kg.textContent=w.toFixed(2);mo.textContent=`About ${(w*4).toFixed(1)} kg over 4 weeks`;
+  plan.textContent=r?`Suggested: ${p} kg every week, ₹${(p*120).toLocaleString('en-IN')} a delivery.`:'Enter your daily roti count.';
+  how.textContent=`${r} rotis a day × 30 g a roti × 7 days + ${b}% extra`;};
+c.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp.value=Math.min(200,Math.max(1,(Math.round(+inp.value)||0)+ +b.dataset.step));upd();}));
+c.addEventListener('input',upd);upd();})();
+</script>
+<script src="../veer-beta/veer.js?v=16">
+/* count up the "how often" numbers once they scroll into view */
+(()=>{const nums=[...document.querySelectorAll('.of-nums b')];if(!nums.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const run=()=>nums.forEach((b,i)=>{const n=+b.dataset.n,t0=performance.now()+i*120,d=900;const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};b.textContent='0';requestAnimationFrame(step);});
+const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();run();}},{threshold:.5});o.observe(document.querySelector('.of-nums'));})();
+
+/* know-your-atta cards: arrows step one card, counter shows which card */
+(()=>{const row=document.querySelector('.kcards');if(!row)return;const box=row.closest('section'),prev=box.querySelector('.kprev'),next=box.querySelector('.knext'),cnt=box.querySelector('.kc-count');const cards=row.querySelectorAll('.kcard');
+const step=()=>cards[0].offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||12);const sm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+const upd=()=>{prev.disabled=row.scrollLeft<4;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;const i=next.disabled?cards.length:Math.round(row.scrollLeft/step())+1;cnt.textContent=i+' / '+cards.length;};
+prev.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:sm()}));next.addEventListener('click',()=>row.scrollBy({left:step(),behavior:sm()}));
+row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+</body>
+</html>
