@@ -934,6 +934,13 @@ html.mo .art img{translate:none;will-change:auto}
 @media (min-width:900px){.way .jpath li .ours img.ow-img{height:250px}}
 @media (max-width:379px){.way .jpath h3{font-size:19px}}
 @media (max-width:349px){.way .jpath li{--im:132px;grid-template-columns:minmax(0,1fr);grid-template-areas:"img" "head" "body"}.way .jpath h3{font-size:21px}}
+
+/* Dec 3: offer sits inside the calculator block, after the calculator */
+.weekly .offer{grid-column:1/-1;margin-top:34px;padding-top:30px;border-top:1px dashed rgba(33,63,20,.25);text-align:center}
+.weekly .offer .of-h{margin:6px auto 0;font:700 clamp(26px,7vw,34px)/1.15 Georgia,"Times New Roman",serif;color:var(--ink)}
+.weekly .offer .of-h em{font-weight:400}
+.weekly .offer{min-width:0}
+.weekly .offer .of-big{font-size:clamp(28px,9.4vw,84px)}
 </style>
 </head>
 <body>
@@ -1091,6 +1098,18 @@ html.mo .art img{translate:none;will-change:auto}
     <p class="how"><b>How we calculate:</b> <span data-how>8 rotis a day × 30 g a roti × 7 days + 15% extra</span>. One medium roti uses about 30 g of atta. The extra allows for parathas, pooris and special meals. This is an estimate, your household use may vary.</p>
     <p class="how">The suggested starting quantity is rounded to the nearest whole kilogram. Adjust it according to your household&#8217;s actual usage. If you need a little extra, you can always place a One-Time Order without changing your regular weekly subscription.</p>
   </div>
+  <div class="offer" id="offer" aria-labelledby="offer-h">
+    <p class="kicker">Exclusive Introductory Offer</p>
+    <h3 class="of-h" id="offer-h">An Invitation to <em>Experience Purity</em></h3>
+    <p class="of-big">FLAT 10% OFF</p>
+    <p class="of-until">Until 15th January 2027</p>
+    <p class="of-price">Regular price <b>₹120/kg</b></p>
+    <div class="of-cards">
+      <div class="of-card"><span class="of-tag">Order Once</span><p><b>10% OFF</b> on Every Order.</p><p>Complimentary Delivery.</p></div>
+      <div class="of-card"><span class="of-tag">Weekly Subscription</span><p><b>10% OFF</b> on a Minimum of 4 Deliveries.</p><p>Always Complimentary Delivery.</p></div>
+    </div>
+    <div class="of-acts"><a class="button" href="#order" data-order>Order Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button type="button" class="tnc-link" data-tnc>Terms &amp; Conditions</button></div>
+  </div>
   <div class="packets">
   <div>
   <h3 class="pk-h" id="packets">Our <em>Packets</em></h3>
@@ -1110,6 +1129,7 @@ html.mo .art img{translate:none;will-change:auto}
   </div>
 </section>
 
+
 <div class="vgap"><div class="veer l" data-pose="thumb" data-say="₹120 a kg. Here is what goes into it."><span class="vbub" aria-live="polite"></span></div></div>
 
 <section class="panel y close" id="price" aria-labelledby="price-h">
@@ -1125,21 +1145,6 @@ html.mo .art img{translate:none;will-change:auto}
   </ul>
   <a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 </section>
-<div class="gap" aria-hidden="true"></div>
-
-<section class="panel w offer" id="offer" aria-labelledby="offer-h">
-  <p class="kicker">Exclusive Introductory Offer</p>
-  <h2 id="offer-h">An Invitation to <em>Experience Purity</em></h2>
-  <p class="of-big">FLAT 10% OFF</p>
-  <p class="of-until">Until 15th January 2027</p>
-  <p class="of-price">Regular price <b>₹120/kg</b></p>
-  <div class="of-cards">
-    <div class="of-card"><span class="of-tag">Order Once</span><p><b>10% OFF</b> on Every Order.</p><p>Complimentary Delivery.</p></div>
-    <div class="of-card"><span class="of-tag">Weekly Subscription</span><p><b>10% OFF</b> on a Minimum of 4 Deliveries.</p><p>Always Complimentary Delivery.</p></div>
-  </div>
-  <div class="of-acts"><a class="button" href="#order" data-order>Order Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button type="button" class="tnc-link" data-tnc>Terms &amp; Conditions</button></div>
-</section>
-
 <dialog class="jp-zoom" aria-label="Study excerpt"><img src="../img/cards/heat-cftri.webp" alt="Research excerpt from the Central Food Technological Research Institute: whole wheat flour exiting the disc mill was 92 degree C, and 72 degree C in the collection tray" width="800" height="594"><button type="button" aria-label="Close">&#215;</button></dialog>
 <dialog class="tnc" aria-labelledby="tnc-h"><div class="tnc-in"><p class="tnc-h" id="tnc-h" role="heading" aria-level="2">ATULYASH : EXCLUSIVE INTRODUCTORY OFFER, Terms &amp; Conditions</p><ol><li>The introductory offer is valid until 11:59 PM IST on 15th January 2027.</li><li>A flat 10% discount is applicable on the regular selling price of Atulyash Atta, which is ₹120 per kg.</li><li>The offer is applicable to both new and existing customers across all serviceable locations.</li><li>Order Once: The discount is applicable on every order placed during the introductory offer period, including repeat orders.</li><li>Weekly Subscription: For subscriptions activated on or before 15th January 2027, the discount is applicable until 15th January 2027 or on the first four successfully completed subscription deliveries, whichever is later.</li><li>Existing subscribers are also eligible for the 10% discount on their subscription deliveries during the introductory offer period.</li><li>Customers who have availed the introductory offer through Order Once are also eligible for the subscription benefit upon activating a Weekly Subscription within the offer period.</li><li>The discount is applicable to the entire eligible quantity ordered, subject to a minimum order quantity of 2 kg and a maximum of 40 kg per delivery. Existing subscription plan limits shall continue to apply.</li><li>Skipped or cancelled subscription deliveries shall not be counted towards the first four eligible deliveries.</li><li>The introductory discount shall be applied automatically. No coupon code is required.</li><li>The introductory discount cannot be clubbed with any other promotional discount on the same purchase.</li><li>Upon completion of the applicable introductory benefit, the regular selling price of ₹120 per kg shall apply.</li><li>All orders and deliveries are subject to product availability, serviceability and the applicable ordering and delivery policies of Atulyash Foods Private Limited.</li></ol></div><button type="button" class="tnc-x" aria-label="Close">&#215;</button></dialog>
 </main>
