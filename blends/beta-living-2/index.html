@@ -921,6 +921,10 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
 
 /* Dec 3: Veer is not a button; his one line shows on its own */
 .veer{cursor:default}
+
+/* Dec 3: hero pack, roti and wheat stay still: no bobbing, no scroll drift */
+html.mo.ready .art .pack,html.mo.ready .art .roti,html.mo.ready .art .sprig{animation:none}
+html.mo .art img{translate:none;will-change:auto}
 </style>
 </head>
 <body>
