@@ -840,6 +840,15 @@ html.mo .packs.in .pack-card span{animation:price-pop .55s cubic-bezier(.3,1.5,.
 .footer-brand .flogo img.lword{height:38px}
 </style>
 <style>.veer{cursor:default}</style>
+<style>/* Dec 3: the lying Veer rests on a curved corner, so he cannot rise from behind an edge: he settles in whole, never sliced */
+html.mo .vlie .veer,html.mo .vlie .veer.up{clip-path:none;transition:none}
+html.mo .vlie .veer .vfig{translate:0 14px;opacity:0;transition:translate .7s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+html.mo .vlie .veer.up .vfig{translate:0 0;opacity:1}
+</style>
+<style>/* Dec 3: the left-lying Veer's line fits in the space to his right, so it never slides back over his face */
+.vlie.lf .veer.l .vbub{max-width:calc(100vw - var(--g,18px) - 6px - 156px - 8px - 10px);font-size:14px;padding-inline:12px}
+@media (min-width:900px){.vlie.lf .veer.l .vbub{max-width:240px;font-size:15px;padding-inline:15px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1330,6 +1339,6 @@ const upd=()=>{const r=Math.max(0,Math.round(+inp.value)||0),b=+c.querySelector(
 c.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp.value=Math.min(200,Math.max(1,(Math.round(+inp.value)||0)+ +b.dataset.step));upd();}));
 c.addEventListener('input',upd);upd();})();
 </script>
-<script src="../../veer-beta/veer2.js?v=2"></script>
+<script src="../../veer-beta/veer2.js?v=3"></script>
 </body>
 </html>

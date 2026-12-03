@@ -972,6 +972,13 @@ html.mo .art img{translate:none;will-change:auto}
 @media (max-width:359px){.hero .acts{flex-wrap:wrap}}
 a.tnc-link{display:inline-block}
 .way .jpath p strong{font-weight:700;color:var(--ink)}
+/* Dec 3: the lying Veer rests on a curved corner, so he cannot rise from behind an edge: he settles in whole, never sliced */
+html.mo .vlie .veer,html.mo .vlie .veer.up{clip-path:none;transition:none}
+html.mo .vlie .veer .vfig{translate:0 14px;opacity:0;transition:translate .7s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+html.mo .vlie .veer.up .vfig{translate:0 0;opacity:1}
+/* Dec 3: the left-lying Veer's line fits in the space to his right, so it never slides back over his face */
+.vlie.lf .veer.l .vbub{max-width:calc(100vw - var(--g,18px) - 6px - 156px - 8px - 10px);font-size:14px;padding-inline:12px}
+@media (min-width:900px){.vlie.lf .veer.l .vbub{max-width:240px;font-size:15px;padding-inline:15px}}
 </style>
 </head>
 <body>
@@ -1507,7 +1514,7 @@ c.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp
 inp.addEventListener('change',()=>{inp.value=Math.min(200,Math.max(MIN,Math.round(+inp.value)||0));upd();});
 c.addEventListener('input',upd);upd();})();
 </script>
-<script src="../veer-beta/veer2.js?v=2"></script>
+<script src="../veer-beta/veer2.js?v=3"></script>
 <script>
 /* count up the "how often" numbers once they scroll into view */
 (()=>{const nums=[...document.querySelectorAll('.of-nums b')];if(!nums.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;

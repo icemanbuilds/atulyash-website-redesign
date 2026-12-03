@@ -11,11 +11,15 @@ const dimensions={
 };
 const img=(name,cls)=>{
   const i=new Image(...dimensions[name]);
-  i.alt='';i.loading='lazy';i.decoding='async';
+  i.alt='';i.loading='eager';i.decoding='async';
   if(cls)i.className=cls;
   i.src=BASE+'img/'+name+'.webp';
   return i;
 };
+/* fetch every sprite up front so no part of him ever arrives late */
+const warm=Object.keys(dimensions).filter(n=>n!=='peek').map(n=>{const i=new Image();i.src=BASE+'img/'+n+'.webp';return i.decode().catch(()=>{});});
+/* he only appears once every part of him is decoded and ready to paint */
+const ready=v=>{const g=v.btn.closest('.vgap');const ims=[...v.btn.querySelectorAll('img'),...(g?g.querySelectorAll('.vhands img'):[])];return Promise.all(ims.map(i=>i.decode().catch(()=>{})));};
 const place=(el,p,ox,oy)=>{Object.assign(el.style,{left:p.x*100+'%',top:p.y*100+'%',width:p.w*100+'%',height:p.h*100+'%',transformOrigin:(ox*100)+'% '+(oy*100)+'%'});};
 const all=new Map(), visible=new Set();
 /* Scroll speed, smoothed: tails and head respond to it. */
@@ -108,7 +112,7 @@ const io=new IntersectionObserver(entries=>{
       const greet=first=>{if(!visible.has(v))return;act(v,v.pose);if(first)v.hopT=-9;say(v,v.btn.dataset.say,0);};
       if(v.landed)v.inT=setTimeout(greet,reduce?0:350);
       else if(!v.waiting){v.waiting=true;
-        whenGrounded(v,()=>{v.btn.classList.add('up');v.landed=true;v.inT=setTimeout(()=>greet(true),reduce?0:750);});}
+        whenGrounded(v,()=>{ready(v).then(()=>requestAnimationFrame(()=>{v.btn.classList.add('up');v.landed=true;v.inT=setTimeout(()=>greet(true),reduce?0:700);}));});}
     }
     if(!entry.isIntersecting){clearTimeout(v.inT);v.btn.classList.remove('say');}
   });
