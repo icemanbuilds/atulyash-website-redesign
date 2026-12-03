@@ -964,6 +964,12 @@ html.mo .art img{translate:none;will-change:auto}
 @media (hover:hover){.hero .acts .text-link:hover{transform:translateY(-2px);box-shadow:inset 0 -2px 0 rgba(33,63,20,.1),0 0 0 1px rgba(33,63,20,.12),0 4px 6px rgba(0,0,0,.1),0 14px 26px rgba(90,60,0,.2)}}
 .hero .acts .text-link:active{transform:translateY(1px) scale(.98)}
 .hero .acts{gap:12px}
+/* Dec 3: hero buttons share one line on phones, no arrow */
+@media (max-width:899px){
+  .hero .acts{flex-wrap:nowrap;gap:8px}
+  .hero .acts .button,.hero .acts .text-link{flex:0 1 auto;min-width:0;padding:0 clamp(12px,4vw,20px);font-size:clamp(13px,3.75vw,15.5px);white-space:nowrap}
+}
+@media (max-width:359px){.hero .acts{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -990,7 +996,7 @@ html.mo .art img{translate:none;will-change:auto}
       <li>Natural stone slow milling</li>
       <li>Freshly milled the previous day, delivered the next morning</li>
     </ul>
-    <div class="acts"><a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="#know">Know your atta</a></div>
+    <div class="acts"><a class="button" href="#order" data-order>Order Atulyash Atta</a><a class="text-link" href="#know">Know your atta</a></div>
     <a class="hero-offer" href="#offer"><span class="ho-stub"><b>10%</b>OFF</span><span class="ho-txt"><span class="ho-k">Introductory offer</span><span class="ho-d">Until 15th January 2027</span></span><svg class="ho-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="art">
