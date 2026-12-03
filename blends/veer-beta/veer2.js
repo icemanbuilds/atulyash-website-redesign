@@ -1,5 +1,5 @@
 /* Veer: cut-out rig with springs. Breathes, blinks, his headband tails trail the scroll,
-   he waves, gives a thumbs up and reacts to the PIN check. His lines rotate on their own while he is in view; tapping still shows the next tip. */
+   he waves, gives a thumbs up and reacts to the PIN check. He is not clickable: his one line comes up on its own while he is in view and stays until he leaves it. */
 (()=>{
 const RIG={"box": {"w": 376.0, "h": 869.0}, "parts": {"head": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "body": {"x": 0.0, "y": 0.24511, "w": 1.0, "h": 0.75489}, "armL": {"x": 0.60725, "y": 0.29418, "w": 0.23662, "h": 0.36175}, "armR": {"x": 0.11476, "y": 0.29418, "w": 0.23737, "h": 0.3629}, "blink": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "happy": {"x": 0.21011, "y": 0.0, "w": 0.53713, "h": 0.2817}, "wave": {"x": -0.17854, "y": 0.10566, "w": 0.45576, "h": 0.26111}, "thumb": {"x": -0.23741, "y": 0.113, "w": 0.51906, "h": 0.2465}, "tail1": {"x": 0.13713, "y": 0.13213, "w": 0.30067, "h": 0.21797}, "tail2": {"x": 0.13713, "y": 0.13213, "w": 0.30067, "h": 0.21797}}, "armL": {"ox": 0.45, "oy": 0.06}, "armR": {"ox": 0.55, "oy": 0.06}, "wave": {"ox": 0.93, "oy": 0.84}, "thumb": {"ox": 0.93, "oy": 0.86}, "tail": {"ox": 0.6, "oy": 0.04, "rot": 0}, "neck": 0.93};
 const BASE=(document.currentScript&&document.currentScript.src||'').replace(/veer-beta\/veer2\.js.*$/,'veer-beta/');
@@ -66,9 +66,8 @@ const setArm=(v,a)=>{if(v.arm===a)return;['armR','wave','thumb'].forEach(k=>v.L[
 const setFace=(v,f)=>{if(v.face===f)return;['head','blink','happy'].forEach(k=>v.L[k].style.opacity=k===f?1:0);v.face=f;};
 
 function keepIn(b){b.style.translate='';const r=b.getBoundingClientRect(),m=8,W=document.documentElement.clientWidth;let dx=0;if(r.right>W-m)dx=W-m-r.right;if(r.left+dx<m)dx=m-r.left;if(dx)b.style.translate=dx.toFixed(1)+'px 0';}
-function say(v,text,ms){if(!text)return;const b=v.btn.querySelector('.vbub');b.textContent=text;v.btn.classList.add('say');requestAnimationFrame(()=>keepIn(b));setTimeout(()=>keepIn(b),400);clearTimeout(v.sayT);v.sayT=setTimeout(()=>v.btn.classList.remove('say'),ms||5200);}
-/* while he is in view his lines rotate on their own, no tap needed */
-function rotate(v){clearInterval(v.rotI);v.rotI=setInterval(()=>{if(!visible.has(v)||document.hidden)return;const L=v.lines;if(!L.length)return;v.li=(v.li+1)%L.length;say(v,L[v.li],5600);act(v,v.kind==='stand'?(v.li%2?'thumb':'wave'):'');},7000);}
+function say(v,text,ms){if(!text)return;const b=v.btn.querySelector('.vbub');b.textContent=text;v.btn.classList.add('say');requestAnimationFrame(()=>keepIn(b));setTimeout(()=>keepIn(b),400);clearTimeout(v.sayT);if(ms)v.sayT=setTimeout(()=>v.btn.classList.remove('say'),ms);}
+
 function act(v,pose){const now=performance.now();v.hopT=now;
   if(v.kind!=='stand')return;
   if(pose==='wave'||pose==='thumb'){v.armT=now;v.armUntil=now+(pose==='wave'?2600:2200);v.armPose=pose;}
@@ -80,7 +79,6 @@ document.querySelectorAll('.veer').forEach((btn,i)=>{
   const v=pose==='peek'?single(btn,'peek'):pose==='lie'?single(btn,'lie'):stand(btn);
   v.pose=pose;v.tips=(btn.dataset.tips||'').split('|').filter(Boolean);v.tip=0;v.seen=false;v.lines=[btn.dataset.say,...v.tips].filter(Boolean);v.li=0;
   all.set(btn,v);
-  btn.addEventListener('click',()=>{const t=v.tips[v.tip++%v.tips.length];say(v,t,6000);act(v,v.kind==='stand'?(v.tip%2?'thumb':'wave'):'');});
 });
 /* he never stands on air: wait until the panel under his gap has opened, give its top edge a moment to settle, then he rises */
 function whenGrounded(v,cb){
@@ -107,12 +105,12 @@ const io=new IntersectionObserver(entries=>{
     if(entry.isIntersecting&&performance.now()-(v.shownAt||-1e9)>2500){
       v.seen=true;v.shownAt=performance.now();
       clearTimeout(v.inT);
-      const greet=first=>{if(!visible.has(v))return;act(v,v.pose);if(first)v.hopT=-9;v.li=0;say(v,v.lines[0],6000);rotate(v);};
+      const greet=first=>{if(!visible.has(v))return;act(v,v.pose);if(first)v.hopT=-9;say(v,v.btn.dataset.say,0);};
       if(v.landed)v.inT=setTimeout(greet,reduce?0:350);
       else if(!v.waiting){v.waiting=true;
         whenGrounded(v,()=>{v.btn.classList.add('up');v.landed=true;v.inT=setTimeout(()=>greet(true),reduce?0:750);});}
     }
-    if(!entry.isIntersecting){clearTimeout(v.inT);clearInterval(v.rotI);v.btn.classList.remove('say');}
+    if(!entry.isIntersecting){clearTimeout(v.inT);v.btn.classList.remove('say');}
   });
   syncAnimation();
 });

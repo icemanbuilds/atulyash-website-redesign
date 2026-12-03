@@ -918,6 +918,9 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   .jp-vid{flex-direction:column;align-items:stretch;gap:8px}
   .jv-th{width:100%}
 }
+
+/* Dec 3: Veer is not a button; his one line shows on its own */
+.veer{cursor:default}
 </style>
 </head>
 <body>
@@ -956,7 +959,7 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   </div>
 </section>
 
-<div class="vgap"><button class="veer l" type="button" data-pose="wave" data-say="Namaste! I am Veer. Come, let us take a closer look at your atta." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+<div class="vgap"><div class="veer l" data-pose="wave" data-say="Namaste! I am Veer. Come, let us take a closer look at your atta."><span class="vbub" aria-live="polite"></span></div></div>
 
 <section class="panel w meals" id="aware" aria-labelledby="meals-h">
   <div class="meals-copy">
@@ -978,7 +981,7 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   </div>
 </section>
 
-<div class="vgap m"><div class="vlie lf"><button class="veer l" type="button" data-pose="lie" data-say="Soft rotis every day. That is the dream." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div></div>
+<div class="vgap m"><div class="vlie lf"><div class="veer l" data-pose="lie" data-say="Soft rotis every day. That is the dream."><span class="vbub" aria-live="polite"></span></div></div></div>
 
 <section class="panel y way journey" id="know" aria-labelledby="way-h">
   <p class="kicker">Know your atta</p>
@@ -1006,7 +1009,7 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   <div class="film-hero"><iframe src="https://www.youtube-nocookie.com/embed/3mXae8undRI?rel=0&amp;start=0" title="The Atulyash film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 
-<div class="vgap s"><div class="vpeek"><button class="veer r" type="button" data-pose="peek" data-say="" data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div></div>
+<div class="vgap s"><div class="vpeek"><div class="veer r" data-pose="peek" data-say="The chokar (bran) stays in the atta."><span class="vbub" aria-live="polite"></span></div></div></div>
 
 <section class="panel y journal" id="asha" aria-labelledby="asha-h">
   <p class="kicker">A guiding light for Atulyash</p>
@@ -1044,7 +1047,7 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   </div>
 </section>
 
-<div class="vgap"><button class="veer r" type="button" data-pose="idle" data-say="Tell me your daily rotis. I will work out your week." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+<div class="vgap"><div class="veer r" data-pose="idle" data-say="Tell me your daily rotis. I will work out your week."><span class="vbub" aria-live="polite"></span></div></div>
 
 <section class="panel w weekly" id="weekly" aria-labelledby="weekly-h">
   <div>
@@ -1094,7 +1097,7 @@ dialog.tnc::backdrop{background:rgba(20,30,10,.7)}
   </div>
 </section>
 
-<div class="vgap"><button class="veer l" type="button" data-pose="thumb" data-say="₹120 a kg. Here is what goes into it." data-tips="Our atta is milled the day before it reaches you.|The chokar (bran) stays in the atta.|We deliver across Delhi NCR.|Single-origin MP Sharbati wheat, never blended." aria-label="Veer. Tap for a tip"><span class="vbub" aria-live="polite"></span></button></div>
+<div class="vgap"><div class="veer l" data-pose="thumb" data-say="₹120 a kg. Here is what goes into it."><span class="vbub" aria-live="polite"></span></div></div>
 
 <section class="panel y close" id="price" aria-labelledby="price-h">
   <div class="sticker" aria-hidden="true"><span><b>₹120</b>a kg</span></div>
@@ -1455,7 +1458,7 @@ c.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp
 inp.addEventListener('change',()=>{inp.value=Math.min(200,Math.max(MIN,Math.round(+inp.value)||0));upd();});
 c.addEventListener('input',upd);upd();})();
 </script>
-<script src="../veer-beta/veer2.js?v=1"></script>
+<script src="../veer-beta/veer2.js?v=2"></script>
 <script>
 /* count up the "how often" numbers once they scroll into view */
 (()=>{const nums=[...document.querySelectorAll('.of-nums b')];if(!nums.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
