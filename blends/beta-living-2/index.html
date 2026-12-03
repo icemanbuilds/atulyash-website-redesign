@@ -941,6 +941,24 @@ html.mo .art img{translate:none;will-change:auto}
 .weekly .offer .of-h em{font-weight:400}
 .weekly .offer{min-width:0}
 .weekly .offer .of-big{font-size:clamp(28px,9.4vw,84px)}
+
+/* Dec 3: hero offer as a ticket: green stub, perforated edge, details */
+.hero .hero-offer{display:inline-flex;align-items:stretch;gap:0;margin-top:20px;padding:0;border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(150,110,20,.14),0 2px 4px rgba(90,60,0,.12),0 8px 18px rgba(90,60,0,.14);transition:transform .2s,box-shadow .2s}
+.ho-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:8px 12px;background:var(--button);color:var(--sun);font:800 11px/1 system-ui,sans-serif;letter-spacing:.14em}
+.ho-stub b{font:700 26px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin-bottom:2px}
+.ho-stub::after{content:"";position:absolute;top:6px;bottom:6px;right:-1px;width:2px;background:radial-gradient(circle,var(--paper) 1.2px,transparent 1.6px) 0 0/2px 7px repeat-y}
+.ho-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 6px 10px 14px}
+.ho-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--button)}
+.ho-d{font:700 15px/1.25 Georgia,"Times New Roman",serif;color:var(--ink)}
+.ho-ar{align-self:center;flex:none;width:18px;height:18px;margin:0 14px 0 6px;color:var(--button);transition:transform .2s}
+@media (hover:hover){.hero .hero-offer:hover{transform:translateY(-1px)}.hero .hero-offer:hover .ho-ar{transform:translateX(3px)}}
+.hero .hero-offer:focus-visible{outline:3px solid var(--button);outline-offset:3px}
+.hero a.hero-offer{flex-wrap:nowrap;max-width:100%;box-sizing:border-box}
+.hero a.hero-offer .ho-stub b{color:var(--sun)}
+.hero a.hero-offer .ho-txt{flex:1 1 auto;min-width:0}
+.hero a.hero-offer .ho-d{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}
+.hero a.hero-offer .ho-ar{margin:0 12px 0 4px}
+.hero a.hero-offer .ho-txt{padding-right:4px}
 </style>
 </head>
 <body>
@@ -968,7 +986,7 @@ html.mo .art img{translate:none;will-change:auto}
       <li>Freshly milled the previous day, delivered the next morning</li>
     </ul>
     <div class="acts"><a class="button" href="#order" data-order>Order Atulyash Atta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="#know">Know your atta</a></div>
-    <a class="hero-offer" href="#offer"><b>Flat 10% off</b> Introductory offer until 15th January 2027</a>
+    <a class="hero-offer" href="#offer"><span class="ho-stub"><b>10%</b>OFF</span><span class="ho-txt"><span class="ho-k">Introductory offer</span><span class="ho-d">Until 15th January 2027</span></span><svg class="ho-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="art">
     <img class="sprig" src="../img/gk/sprig-400.webp" srcset="../img/gk/sprig-400.webp 400w, ../img/gk/sprig-660.webp 660w" sizes="(min-width: 1228px) 330.4px, (min-width: 900px) calc(28vw - 13.44px), calc(56vw - 20.16px)" alt="" width="900" height="645">
