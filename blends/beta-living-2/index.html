@@ -981,7 +981,8 @@ html.mo .vlie .veer.up .vfig{translate:0 0;opacity:1}
 @media (min-width:900px){.vlie.lf .veer.l .vbub{max-width:240px;font-size:15px;padding-inline:15px}}
 
 /* 5 Dec meet: hero lines upright, first line 15% smaller, Atulyash way label above the photo, 4-pager captions */
-.hero .purest{font-style:normal}
+.hero .purest{font-style:normal;max-width:none}
+@media (min-width:900px){.hero .purest{max-width:44ch}}
 .hero .purest:first-of-type{font-size:calc(clamp(18px,4.9vw,22px)*.85)}
 .hero .purest+.purest{color:#4A4A28}
 @media (min-width:900px){.hero .purest:first-of-type{font-size:calc(23px*.85)}}
